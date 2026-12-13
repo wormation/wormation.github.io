@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Manage variables per Wormation environment and sync published workflows and drafts with an HTTPS Git repository.">
+    <link rel="canonical" href="https://wormation.com/features/environments-and-git.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Environments and Git sync | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Manage environments and sync workflows with Git</h1>
+          <p>Give a workflow environment-specific settings and keep a copy of each published flow in a Git repository.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Configure once, review changes as drafts</h2>
+            <p>Define non-secret JSON variables per environment and reference them in expressions. Choose an environment in Flow settings. Publishing applies the draft’s environment choice to production triggers.</p>
+            <p>Connect an HTTPS Git repository on GitHub, GitLab, or Forgejo. Push published flows on demand or on publish. Pull repository changes into drafts in a selected environment and review them before publishing. Git sync reports conflicts when the remote and local draft both changed.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/versioning.html">Read the environment and Git sync guide</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Test an import with staging settings</h2>
+            <p>Pull a workflow into the staging environment, where it uses a smaller batch size and a staging service URL. Test the draft while the existing published flow keeps its production environment assignment.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/environments-and-git.webp" aria-label="Open full-size Git sync screenshot">
+            <img src="../assets/environments-and-git.webp" width="1800" height="960" alt="Git sync settings showing a repository, branch, credential, staging environment, and controls to push published flows or pull drafts" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Choose where published flows go and which environment new drafts use.</span>
+            <a href="../assets/environments-and-git.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./workflow-packages.html">Workflow packages</a>
+          <a href="./workflow-archive.html">Workflow archive and export</a>
+          <a href="./credentials.html">Credentials and external secrets</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

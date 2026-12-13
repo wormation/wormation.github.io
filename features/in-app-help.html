@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Open the relevant Wormation User Guide article from the Admin UI and copy detailed error reports when something fails.">
+    <meta name="description" content="Find resources in Wormation’s Quick menu, open the relevant User Guide article, and copy detailed error reports from the Admin UI.">
     <link rel="canonical" href="https://wormation.com/features/in-app-help.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -28,14 +28,15 @@
     <main id="main">
       <header class="hero feature-hero">
         <div class="wrap">
-          <h1>Get help without leaving your work</h1>
-          <p>Open the User Guide from the page you’re on, and copy the full error details when you need to investigate a problem or share it with a teammate.</p>
+          <h1>Find workflows and get in-app help</h1>
+          <p>Search your tenant from the Quick menu, open the User Guide from the page you’re on, and copy error details to investigate or share with a teammate.</p>
         </div>
       </header>
       <div class="wrap feature-body">
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
-            <h2 id="how-title">Find instructions and error details</h2>
+            <h2 id="how-title">Find resources, instructions, and error details</h2>
+            <p>Press <strong>Ctrl+K</strong> (<strong>⌘+K</strong> on macOS) to open the <strong>Quick menu</strong>. Run page actions, jump to another page, switch tenants, or search resources in the active tenant. In the editor, <strong>Ctrl+Shift+F</strong> (<strong>⌘+Shift+F</strong> on macOS) opens <strong>Search canvas</strong> directly.</p>
             <p>Select <strong>Help</strong> in the Admin UI to open the matching English User Guide article over your current work. The guide includes screenshots for key tasks and links you can share with teammates.</p>
             <p>Error notifications stay until dismissed. Use <strong>Show details</strong> when available, or choose <strong>Copy error</strong> to copy the full message and any available context, such as a status code, run ID, or failed node.</p>
           </section>
@@ -44,6 +45,15 @@
             <p>If an HTTP Request node fails, jump from the execution banner to the failed step. Copy the error from the banner or node panel so a teammate can see the exact message and run details without transcribing them from a screenshot.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/in-app-help.webp" aria-label="Open full-size User Guide screenshot">
+            <img src="../assets/in-app-help.webp" width="1800" height="975" alt="Contextual User Guide open to the Flow editor article over the current workflow" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Open the Flow editor article without leaving your workflow.</span>
+            <a href="../assets/in-app-help.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./workflow-debugging.html">Workflow debugging</a>

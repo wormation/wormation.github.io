@@ -38,6 +38,7 @@
             <h2 id="how-title">Choose what callers depend on</h2>
             <p>Designate a package entry point and define the fields it accepts and returns. Test the entry before publishing, then use <strong>Call Package Entry</strong> to select a package, release, and entry by name.</p>
             <p>Existing callers keep using the release they selected. Import or export releases between installations, bind credentials locally, and set non-secret variables per environment.</p>
+            <p>Within a tenant, use <strong>Execute Flow</strong> to call another workflow. An expression can choose a published sub-flow at run time from a list of aliases you allow.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/flow-packages.html">Read the Library and package guide</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
@@ -45,8 +46,18 @@
             <p>Publish a <strong>Validate order</strong> entry that your storefront and marketplace workflows can both call. Release revised rules as v2, then move each caller off v1 when it’s ready.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/workflow-packages.webp" aria-label="Open full-size workflow packages screenshot">
+            <img src="../assets/workflow-packages.webp" width="1800" height="975" alt="Wormation Library showing the published Order validation package and its release history" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Find a published version of the Order validation package in Library.</span>
+            <a href="../assets/workflow-packages.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
+          <a href="./environments-and-git.html">Environments and Git sync</a>
           <a href="./workflow-debugging.html">Workflow debugging</a>
           <a href="./workflow-archive.html">Archiving and bundle export</a>
         </nav>

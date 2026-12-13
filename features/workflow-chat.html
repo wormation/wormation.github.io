@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Run published Wormation workflows in Workflow Chat, test chat inputs in the editor, and give AI agents memory for each conversation.">
+    <link rel="canonical" href="https://wormation.com/features/workflow-chat.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Workflow Chat | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Talk to a workflow</h1>
+          <p>Workflow Chat lets signed-in users run an active, published workflow by sending a message. They can come back to the same conversation and ask follow-up questions.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Turn messages into workflow runs</h2>
+            <p>Start with a <strong>Conversation Trigger</strong> and return text with <strong>Reply to Conversation</strong>. Map the message and conversation ID in the editor, and load sample chat input to test the draft before publishing.</p>
+            <p>If the workflow uses an <strong>AI Agent</strong>, select <strong>Remember this conversation</strong> to give the agent memory for that thread. Users can permanently delete the transcripts of conversations they started.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/triggers.html#_conversation_trigger">Read the Conversation Trigger guide</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Follow up on a shipment</h2>
+            <p>A support teammate asks for an order’s shipping status. The workflow looks up the order and replies in chat. With memory enabled, the teammate can follow up by asking when the same order is expected to arrive.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/workflow-chat.webp" aria-label="Open full-size Workflow Chat screenshot">
+            <img src="../assets/workflow-chat.webp" width="1800" height="1080" alt="Workflow Chat transcript with a shipping status and a follow-up delivery estimate for an order" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Ask about an order and get a delivery estimate in the same conversation.</span>
+            <a href="../assets/workflow-chat.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./ai-and-mcp.html">AI and MCP</a>
+          <a href="./visual-workflow-builder.html">Visual workflow builder</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

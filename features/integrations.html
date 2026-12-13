@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Connect Wormation to calendars, tasks, records, and event sources, and route approval decisions from Discord into workflows.">
+    <link rel="canonical" href="https://wormation.com/features/integrations.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Integrations and approvals | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Connect apps and collect approvals</h1>
+          <p>Start workflows from events, move data between the apps you use, and give an assigned reviewer a say before the next step runs.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Use built-in triggers and actions</h2>
+            <p>Start a flow when a matching <strong>GitHub</strong> issue event arrives or a linked athlete records a <strong>Strava</strong> activity. Read repository and pull request details from <strong>Forgejo</strong>, or fetch a file at a specific ref.</p>
+            <p>List, create, and update <strong>Google Calendar</strong> events. Create or read <strong>Todoist</strong> tasks, look up and update <strong>NocoDB</strong> records, and save notes, objects, or links to <strong>Capacities</strong>.</p>
+            <p>Read entity state from <strong>Home Assistant</strong>, find and read <strong>WordPress</strong> posts as plain text, or list liked videos for the authorized <strong>YouTube</strong> account.</p>
+            <p>Use an <strong>Approval</strong> step to pause for an assigned reviewer. They can decide from the Admin UI’s <strong>Approvals</strong> inbox. Branch on approval, rejection, or timeout.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/integrations.html">Explore integration setup</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Review a post in Discord</h2>
+            <p>Send a <strong>Discord Approval Request</strong> with <strong>Approve</strong> and <strong>Reject</strong> buttons. The workflow waits at the <strong>Approval</strong> step, and only the assigned approver can decide from their linked Discord account. On approval, use <strong>Postiz</strong> to schedule the text post.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/integrations.webp" aria-label="Open full-size integrations screenshot">
+            <img src="../assets/integrations.webp" width="1800" height="975" alt="Workflow connecting Discord and Postiz, with a branch for approved posts and another for rejected posts" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Discord collects the review, and only approved posts reach Postiz.</span>
+            <a href="../assets/integrations.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/approvals.webp" aria-label="Open full-size Approvals screenshot">
+            <img src="../assets/approvals.webp" width="1800" height="720" alt="Approvals inbox showing pending workflow requests with deadlines and Approve and Reject buttons" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Review assigned requests and open the execution for context from the Approvals inbox.</span>
+            <a href="../assets/approvals.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./credentials.html">Credentials and external secrets</a>
+          <a href="./visual-workflow-builder.html">Visual workflow builder</a>
+          <a href="./data-and-files.html">Data and files</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

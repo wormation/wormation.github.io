@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Run separate tenant workspaces in one Wormation installation, assign roles per team, and switch between tenants from the same account.">
+    <link rel="canonical" href="https://wormation.com/features/multi-tenancy.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Multi-tenancy and team access | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Give teams separate tenant workspaces</h1>
+          <p>Run multiple tenants in one Wormation installation. Each tenant has its own workflows, tables, credentials, settings, and execution history.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Assign access per tenant</h2>
+            <p>Installation administrators can create tenants and browse the installation-wide directory. People who belong to more than one tenant can switch from the header or Quick menu without changing accounts.</p>
+            <p>Invite people as viewers, operators, editors, administrators, or owners. Choose the role separately for each tenant. Configure OpenID Connect for sign-in and map identity-provider groups to tenant roles.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/team-access.html">Read about tenant roles and sign-in</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Share an installation across teams</h2>
+            <p>Give Customer Support and Fulfillment separate tenants. A teammate can edit support workflows and have operator access in Fulfillment to run saved workflows and inspect their executions.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/multi-tenancy.webp" aria-label="Open full-size Tenants screenshot">
+            <img src="../assets/multi-tenancy.webp" width="1800" height="975" alt="The Tenants directory in Admin settings, showing workspace names, membership roles, and controls to create or switch tenants" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Create tenant workspaces, see your roles, and switch between memberships.</span>
+            <a href="../assets/multi-tenancy.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./self-hosting.html">Self-hosting and scaling</a>
+          <a href="./credentials.html">Credentials and external secrets</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

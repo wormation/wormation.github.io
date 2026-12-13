@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Monitor Wormation executions across a tenant, investigate failures, retry eligible runs, and control execution data retention.">
+    <link rel="canonical" href="https://wormation.com/features/execution-history.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Execution history and recovery | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Monitor and recover workflow runs</h1>
+          <p>See how workflows are running across a tenant, find failures, and open the exact execution that needs attention.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Find the run and see what happened</h2>
+            <p>Filter <strong>Executions</strong> by workflow, status, trigger source, or time range. The summary shows totals, success rate, and elapsed duration for the matching runs. Open a row to inspect the workflow snapshot and any retained step data.</p>
+            <p>Configure retries for transient errors, route failed items to an error output, or start a separate error flow after a terminal failure. Retry an eligible run from the start or from the failed step.</p>
+            <p>For triggered runs, choose whether to keep all step data, keep it on errors, or discard it after completion.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/execution-data.html">Read about execution history and retention</a> or <a href="https://docs.wormation.com/wormation/latest/error-handling.html">explore error handling and retries</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Investigate a failed carrier check</h2>
+            <p>Filter to failed runs after a carrier outage. Open the affected execution to find the failing step and review its error before deciding whether to retry.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/execution-history.webp" aria-label="Open full-size Executions screenshot">
+            <img src="../assets/execution-history.webp" width="1800" height="1140" alt="Executions overview with workflow, status, trigger, and time filters, a run summary, and rows for successful and failed runs" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Find a failed run among recent executions and open it for investigation.</span>
+            <a href="../assets/execution-history.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./workflow-debugging.html">Workflow debugging</a>
+          <a href="./self-hosting.html">Self-hosting and system overview</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

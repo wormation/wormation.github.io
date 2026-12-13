@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Use AI nodes and the flow assistant, manage workflows from an MCP client, or publish a workflow as an MCP tool.">
+    <meta name="description" content="Give Wormation AI agents versioned skills and approved MCP tools, validate structured results, and publish workflows as tools for MCP clients.">
     <link rel="canonical" href="https://wormation.com/features/ai-and-mcp.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -28,26 +28,37 @@
     <main id="main">
       <header class="hero feature-hero">
         <div class="wrap">
-          <h1>Use AI and connect MCP clients</h1>
-          <p>Call AI models inside a workflow, ask the editor’s assistant for draft changes, or connect an external client using the Model Context Protocol (MCP).</p>
+          <h1>Give AI agents skills and MCP tools</h1>
+          <p>Build agents into your workflows, choose the instructions and tools each agent can use, and connect external clients through the Model Context Protocol (MCP).</p>
         </div>
       </header>
       <div class="wrap feature-body">
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
-            <h2 id="how-title">Work in the editor or through MCP</h2>
-            <p>Use AI nodes to classify input, extract structured fields, or generate embeddings. In the editor, the <strong>Flow assistant</strong> can suggest an expression, propose draft changes for review, or explain a recorded execution.</p>
-            <p>For workflow administration, give an MCP client a scoped token to build, run, or inspect flows. To expose just one automation, publish it as an MCP tool with its own input contract, result port, and endpoint token.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/ai-nodes.html">Explore AI nodes</a> or <a href="https://docs.wormation.com/wormation/latest/team-access.html#_publish_workflows_as_mcp_tools">publish a workflow as a tool</a>.</p>
+            <h2 id="how-title">Choose what an agent can use</h2>
+            <p>Publish reusable instructions in the <strong>Skill library</strong> and attach a specific revision to an <strong>AI Agent</strong>. Browse tools on a configured MCP server, review their inputs, and allow individual tools. The agent loads skill instructions as needed, and the execution trace shows tool calls and which skill revision it loaded.</p>
+            <p>Validate an agent’s final result against a JSON schema. Use <strong>Screen Text</strong> to redact or block selected fields before a model call, or <strong>Call External Agent</strong> to send typed inputs to a configured agent endpoint and validate the result. AI nodes can connect directly to providers including Gemini, DeepSeek, and Mistral.</p>
+            <p>Tenant administrators can enable the <strong>Flow assistant</strong> and choose its default model in Admin settings. In the editor, the assistant can suggest expressions, propose draft changes for review, and explain recorded executions.</p>
+            <p>Give an MCP client a scoped token to search tenant resources or build, run, and inspect workflows. To expose an individual workflow, publish it as an MCP tool with its own input contract, result port, and endpoint token.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/ai-nodes.html">Explore AI nodes and skills</a> or <a href="https://docs.wormation.com/wormation/latest/team-access.html#_publish_workflows_as_mcp_tools">publish a workflow as a tool</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
-            <h2 id="example-title">Offer an order lookup tool</h2>
-            <p>Publish a workflow that accepts an order ID and returns its shipping status. An MCP client can call that tool without permission to edit the workflow or browse other flows.</p>
+            <h2 id="example-title">Look up an order</h2>
+            <p>Attach an order-support skill and bind it to a read-only order lookup tool. When someone asks where their order is, the agent can load the instructions and return a shipping status in the format your workflow expects.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/ai-and-mcp.webp" aria-label="Open full-size AI Agent screenshot">
+            <img src="../assets/ai-and-mcp.webp" width="1800" height="1170" alt="AI Agent settings showing version 2 of the attached order-support skill and its required find_order tool alias" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>The order-support skill uses an MCP tool to look up orders.</span>
+            <a href="../assets/ai-and-mcp.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
-          <a href="./workflow-packages.html">Workflow packages</a>
+          <a href="./workflow-chat.html">Workflow Chat</a>
           <a href="./workflow-debugging.html">Workflow debugging</a>
         </nav>
       </div>

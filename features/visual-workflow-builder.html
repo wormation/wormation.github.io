@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Build workflows on a visual canvas and start them on demand, on a schedule, through webhooks, or from events.">
+    <meta name="description" content="Build workflows on a visual canvas, map trigger fields before the first run, and test with sample input before publishing.">
     <link rel="canonical" href="https://wormation.com/features/visual-workflow-builder.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -37,17 +37,24 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">From trigger to action</h2>
             <p>Start on demand, set a schedule, receive a webhook, or react to an event such as a new email or MQTT message. Add nodes to call an API, query a database, or send a notification.</p>
-            <p>Map fields from earlier steps into later ones. Use <strong>If</strong> or <strong>Switch</strong> to send records down different branches. Test the draft in the editor, then publish and activate it when it’s ready for automatic runs.</p>
+            <p>Map fields from any built-in trigger before the first run. Generate or paste an example, or use a captured or retained event where supported. Load that sample to test the steps leading up to a node.</p>
+            <p>Use <strong>If</strong> or <strong>Switch</strong> to route records. Test the draft in the editor, then publish and activate it when it’s ready. If overlapping updates can conflict, configure the published flow to run one event at a time for each customer or order ID while different IDs can run in parallel.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/quick-start.html">Build your first flow</a> or <a href="https://docs.wormation.com/wormation/latest/triggers.html">explore triggers</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Route incoming orders</h2>
             <p>Send priority and standard orders down separate fulfillment branches, then bring the results back together to build a receipt.</p>
-            <a class="screenshot" href="../assets/workflow-editor.webp" aria-label="Open full-size workflow editor screenshot">
-              <img src="../assets/workflow-editor.webp" width="1770" height="960" alt="Order-routing workflow with priority and standard branches that join before the receipt step">
-            </a>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/workflow-editor.webp" aria-label="Open full-size workflow editor screenshot">
+            <img src="../assets/workflow-editor.webp" width="1800" height="975" alt="Order-routing workflow with priority and standard branches that join before the receipt step" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Both fulfillment paths feed into the same receipt step.</span>
+            <a href="../assets/workflow-editor.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./workflow-debugging.html">Workflow debugging</a>

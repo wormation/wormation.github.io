@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Extend Wormation with WebAssembly nodes, distribute them as versioned plugin packages, and approve capabilities per tenant.">
+    <link rel="canonical" href="https://wormation.com/features/wasm-plugins.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>WebAssembly plugins | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#features">All features</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Extend the editor with WebAssembly nodes</h1>
+          <p>Turn a team-specific transformation or integration into a reusable node with its own fields, inputs, and outputs.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Install and control access</h2>
+            <p>Build a WebAssembly component using the Rust SDK or the JavaScript or Python templates. Installation operators can provide nodes for all tenants; tenant administrators can upload versioned packages for their own workspace.</p>
+            <p>Review requested HTTP hosts and credential access before enabling a package. A saved workflow references a specific version and component digest, so enabling another release leaves existing workflows on their selected version.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/plugin-tutorial.html">Build a first plugin</a> or <a href="https://docs.wormation.com/wormation/latest/plugins.html">read about plugin capabilities</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Reuse the same transformation</h2>
+            <p>Package an internal data transformation as a node. Editors can add it from the palette and set its parameters without copying the implementation into every workflow.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/wasm-plugins.webp" aria-label="Open full-size WebAssembly plugin screenshot">
+            <img src="../assets/wasm-plugins.webp" width="1800" height="1095" alt="The Hello Plugin WebAssembly node selected in the editor with its own parameter fields" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>The example WebAssembly plugin adds a configurable node to the editor.</span>
+            <a href="../assets/wasm-plugins.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./visual-workflow-builder.html">Visual workflow builder</a>
+          <a href="./multi-tenancy.html">Multi-tenancy and team access</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Retire workflows without losing retained history, restore them when needed, and export selected drafts in one bundle.">
+    <meta name="description" content="Archive or restore workflows, move drafts in bundles, and see which nodes need credentials after import.">
     <link rel="canonical" href="https://wormation.com/features/workflow-archive.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -37,7 +37,8 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">Retire a workflow or move a draft</h2>
             <p>Archiving a standalone workflow blocks new runs and lets existing runs finish. Restore it from the archive to bring it back as inactive; activate it separately to resume automatic runs.</p>
-            <p>For a handoff, select multiple drafts from <strong>Flows</strong> and export them as one bundle. Include the workflows they call so the importer can reconnect their references. Credential values aren’t included.</p>
+            <p>For a handoff, select multiple drafts from <strong>Flows</strong> and export them as one bundle. Include the workflows they call so the importer can reconnect their references. The bundle records credential names and types.</p>
+            <p>Imported workflows arrive as inactive drafts. If a credential is missing or matches more than one entry, the editor marks the affected nodes and explains what to configure before running or publishing.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/versioning.html#_flow_bundles">Read how flow bundles work</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
@@ -45,6 +46,15 @@
             <p>Archive a holiday order-routing workflow when the season ends so you can still inspect its past executions. Restore it next season, review the draft, and activate it when you’re ready.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/workflow-archive.webp" aria-label="Open full-size workflow archive screenshot">
+            <img src="../assets/workflow-archive.webp" width="1800" height="660" alt="Flow archive listing seasonal workflows, each with a Restore action" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Restore a seasonal workflow when it’s time to run it again.</span>
+            <a href="../assets/workflow-archive.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./workflow-packages.html">Workflow packages</a>

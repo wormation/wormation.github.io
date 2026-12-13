@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Merge records from multiple branches and read, write, or convert files as part of a Wormation workflow.">
+    <meta name="description" content="Merge data, compute grouped metrics, and move run-scoped files between Wormation steps, Google Drive, S3, or Git.">
     <link rel="canonical" href="https://wormation.com/features/data-and-files.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -37,14 +37,24 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">Combine, convert, and send</h2>
             <p>Use <strong>Merge</strong> to combine records from up to four branches by position or by matching fields. Matching fields are useful when two datasets use different names for the same identifier.</p>
-            <p>Read and write JSON files within a run, convert binary files to Base64 and back, or use the CSV nodes to move tabular data. Pass file references between steps that read, transform, or upload the file.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/integrations.html">Explore data and file integrations</a>.</p>
+            <p>Use <strong>Compute Metrics</strong> to count items or summarize numeric fields by group. Read and write JSON and CSV, convert binary files to and from Base64, or parse iCalendar events from text and .ics files while preserving local times and recurrence rules.</p>
+            <p><strong>Workspace Files</strong> lets steps write, find, and read named files in a workspace that follows the run between workers. Upload a run file to Google Drive, list objects in S3 Storage, or use <strong>Workflow Git</strong> to clone, pull, commit, and push files through a configured HTTPS repository.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes.html">Browse data and file nodes</a> or <a href="https://docs.wormation.com/wormation/latest/integrations.html">explore storage integrations</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Build an order export</h2>
-            <p>Combine the order, payment, and shipping records by order ID. Write the merged record to a JSON file and pass it to the S3 Storage node for upload.</p>
+            <p>Combine order and shipping records by order ID, calculate totals by fulfillment queue, and write the resulting report to a file. Upload it to a shared folder in Google Drive.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/data-and-files.webp" aria-label="Open full-size data and files screenshot">
+            <img src="../assets/data-and-files.webp" width="1800" height="975" alt="Workflow merging order and shipping records before creating a CSV and saving it as a run file" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Match records by order ID, generate a CSV, and save it in the run workspace.</span>
+            <a href="../assets/data-and-files.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./internal-tables.html">Internal Tables</a>

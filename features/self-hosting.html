@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Run Wormation with Docker Compose or Helm, and scale Rust workers independently with a shared PostgreSQL queue.">
+    <meta name="description" content="Self-host Wormation with Docker Compose or Helm, scale Rust workers, and use wormationctl to inspect workflow health and executions.">
     <link rel="canonical" href="https://wormation.com/features/self-hosting.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -37,16 +37,36 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">Start small, add workers as needed</h2>
             <p>The Rust server manages workflows and triggers. PostgreSQL stores workflow state and the job queue. Rust workers take jobs from that queue, execute the steps, and record the results.</p>
-            <p>For a small installation, the server and worker can run together. For more execution capacity, run workers separately and add replicas as needed. Check queue depth, wait time, and worker status to see where capacity is needed.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/deployment.html">Read the deployment and scaling guide</a>.</p>
+            <p>For a small installation, the server and worker can run together. For more execution capacity, run workers separately and add replicas as needed. In <strong>System overview</strong>, check worker connectivity and credential-key configuration, server CPU and memory use, and PostgreSQL statistics.</p>
+            <p>Use <strong>Flow health</strong> in the Admin UI to check published versions, trigger status, dependencies, and recent production activity. From the command line, <strong>wormationctl</strong> checks API and workflow health, inspects runs, and manages tenants and memberships.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/deployment.html">Read the deployment and scaling guide</a> or <a href="https://docs.wormation.com/wormation/latest/wormationctl.html">explore the CLI</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Handle a daily batch</h2>
             <p>If a morning import regularly backs up the queue and the database has headroom, add workers to process more runs concurrently. The workflows and their triggers stay the same.</p>
           </section>
         </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/system-overview.webp" aria-label="Open full-size System overview screenshot">
+            <img src="../assets/system-overview.webp" width="1800" height="1440" alt="System overview in Admin settings with worker configuration checks, server CPU and memory metrics, and PostgreSQL statistics" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Check worker connectivity, resource use, and database health from System overview.</span>
+            <a href="../assets/system-overview.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/self-hosting.webp" aria-label="Open full-size Flow health screenshot">
+            <img src="../assets/self-hosting.webp" width="1800" height="953" alt="Flow health dashboard listing published workflows with trigger and production status" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Check published workflows, active triggers, and recent production activity in Flow health.</span>
+            <a href="../assets/self-hosting.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
+          <a href="./multi-tenancy.html">Multi-tenancy and team access</a>
           <a href="./workflow-packages.html">Workflow packages</a>
           <a href="./ssh-commands.html">Approved SSH commands</a>
         </nav>

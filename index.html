@@ -4,12 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Wormation is open-source workflow automation you can self-host. Build and debug flows visually, use shared tables, and publish reusable workflow packages.">
+    <meta name="description" content="Wormation is open-source workflow automation you can self-host. Build and debug flows visually, run them from chat, and equip AI agents with reusable skills.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Wormation — Visual workflow automation you can self-host">
-    <meta property="og:description" content="Build flows visually, see what each node did, and run it all on your own infrastructure.">
+    <meta property="og:description" content="Build and debug flows visually, run them from chat, and connect AI agents and everyday tools on your own infrastructure.">
     <meta property="og:url" content="https://wormation.com/">
     <meta property="og:image" content="https://wormation.com/assets/workflow-editor.webp">
+    <meta property="og:image:width" content="1800">
+    <meta property="og:image:height" content="975">
     <meta property="og:image:alt" content="The Wormation workflow editor showing two branches of an order-routing flow">
     <link rel="canonical" href="https://wormation.com/">
     <link rel="icon" type="image/svg+xml" href="./assets/wormation-favicon.svg">
@@ -55,7 +57,7 @@
           <figure class="hero-figure" id="workflow">
             <div class="workbench">
               <a class="screenshot hero-screenshot" href="./assets/workflow-editor.webp" aria-label="Open full-size screenshot of the workflow editor">
-                <img src="./assets/workflow-editor.webp" width="1770" height="960" alt="Order-routing workflow in the Wormation editor, branching into priority and standard queues before building a receipt" fetchpriority="high">
+                <img src="./assets/workflow-editor.webp" width="1800" height="975" alt="Order-routing workflow in the Wormation editor, branching into priority and standard queues before building a receipt" fetchpriority="high">
               </a>
             </div>
             <figcaption class="hero-caption">
@@ -71,14 +73,14 @@
         <div class="wrap inspect-grid">
           <div class="inspect-copy">
             <h2 id="inspect-title">See what each step did.</h2>
-            <p>Follow the data through each branch and inspect any step’s input, output, and status. Pause a test run at a breakpoint or reuse data from a past run to retest one step.</p>
+            <p>Follow the data through each branch, inspect what each step received and produced, and open the trace to see where time went. Pause a test run at a breakpoint or reuse data from a past run to retest one step.</p>
           </div>
           <figure>
-            <a class="screenshot inspector-screenshot" href="./assets/run-inspector.webp" aria-label="Open full-size screenshot of the run inspector">
-              <img src="./assets/run-inspector.webp" width="1770" height="960" alt="A successful Wormation run with the Build receipt node selected and its output records visible" loading="lazy" decoding="async">
+            <a class="screenshot framed-screenshot" href="./assets/run-inspector.webp" aria-label="Open full-size screenshot of the run inspector">
+              <img src="./assets/run-inspector.webp" width="1800" height="1560" alt="A successful order-routing run with receipt output alongside the canvas and the Trace timeline below it" loading="lazy" decoding="async">
             </a>
-            <figcaption class="inspect-caption">
-              <span>Run inspector showing the receipts from the same workflow.</span>
+            <figcaption class="screenshot-caption">
+              <span>The run inspector shows receipt output and the timing of each step.</span>
               <a href="./assets/run-inspector.webp">View full size</a>
             </figcaption>
           </figure>
@@ -87,7 +89,11 @@
 
       <section class="feature-section" id="features" aria-labelledby="features-title">
         <div class="wrap feature-grid">
-          <h2 id="features-title">What you can do with Wormation</h2>
+          <div class="feature-intro">
+            <h2 id="features-title">What you can do with Wormation</h2>
+            <p>Wormation 0.9.0 brings Workflow Chat, reusable AI Agent skills, and new integrations for calendars, tasks, and approvals.</p>
+            <a href="https://github.com/wormation/wormation/releases">Read the release notes</a>
+          </div>
           <dl>
             <div>
               <dt>
@@ -99,7 +105,45 @@
                 </svg>
                 <a href="./features/visual-workflow-builder.html">Build and trigger workflows visually</a>
               </dt>
-              <dd>Connect APIs, databases, and other services on a canvas. Run workflows on demand, on a schedule, through webhooks, or in response to events like new email or MQTT messages.</dd>
+              <dd>Connect APIs, databases, and other services on a canvas. Map trigger fields before the first run, then test with a sample. Start flows on demand, on a schedule, through webhooks, or from events.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="3" width="7" height="18" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="18" rx="1"></rect>
+                  <path d="M6 7h1m-1 4h1m10-4h1m-1 4h1"></path>
+                </svg>
+                <a href="./features/multi-tenancy.html">Give teams separate tenant workspaces</a>
+              </dt>
+              <dd>Keep workflows, credentials, tables, and execution history separate in one installation. Assign roles per tenant and switch between workspaces from the same account.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8ZM7 8h9m-9 4h6"></path>
+                </svg>
+                <a href="./features/workflow-chat.html">Talk to a workflow</a>
+              </dt>
+              <dd>Let signed-in users start and continue conversations with published workflows. Give an AI Agent memory for each conversation so it can handle follow-up questions.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5m-2.5 10v5m-2.5-2.5h5"></path>
+                </svg>
+                <a href="./features/ai-and-mcp.html">Give AI agents skills and MCP tools</a>
+              </dt>
+              <dd>Attach versioned instructions, choose which MCP tools an agent can call, and validate its final result against a JSON schema. Publish workflows as tools for external MCP clients.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 10V4m6 6V4M7 10h10v3a5 5 0 0 1-5 5v3m0-3a5 5 0 0 1-5-5v-3Zm-2 0h14"></path>
+                </svg>
+                <a href="./features/integrations.html">Connect apps and collect approvals</a>
+              </dt>
+              <dd>Connect to services such as Google Calendar, Todoist, NocoDB, GitHub, and Strava. Pause for a reviewer in the Approvals inbox or Discord before continuing.</dd>
             </div>
             <div>
               <dt>
@@ -114,6 +158,16 @@
             <div>
               <dt>
                 <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M6 13h3l2-4 3 6 2-2h2"></path>
+                </svg>
+                <a href="./features/execution-history.html">Monitor and recover workflow runs</a>
+              </dt>
+              <dd>Filter executions across a tenant, investigate failures, and retry eligible runs. Choose how much step data to retain for future troubleshooting.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9M8 5.25l8 4.5"></path>
                 </svg>
                 <a href="./features/workflow-packages.html">Publish and reuse workflows</a>
@@ -123,12 +177,43 @@
             <div>
               <dt>
                 <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="6" cy="5" r="2"></circle>
+                  <circle cx="6" cy="19" r="2"></circle>
+                  <circle cx="18" cy="7" r="2"></circle>
+                  <path d="M6 7v10m12-8a7 7 0 0 1-7 7H6"></path>
+                </svg>
+                <a href="./features/environments-and-git.html">Manage environments and sync workflows with Git</a>
+              </dt>
+              <dd>Set non-secret variables per environment. Push published workflows to a Git repository and pull repository changes back as drafts for review.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="8" cy="9" r="4"></circle>
+                  <path d="m11 12 8 8m-3-3 3-3m-1 5 3-3"></path>
+                </svg>
+                <a href="./features/credentials.html">Manage credentials and external secrets</a>
+              </dt>
+              <dd>Reuse encrypted credentials, see which workflows depend on them, or resolve secrets at runtime from Vault, OpenBao, or AWS Secrets Manager.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4Z"></path>
+                </svg>
+                <a href="./features/wasm-plugins.html">Extend the editor with WebAssembly nodes</a>
+              </dt>
+              <dd>Package custom nodes with their own fields and ports. Enable specific releases per tenant and approve the hosts and HTTP credentials each package can use.</dd>
+            </div>
+            <div>
+              <dt>
+                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <rect x="3" y="4" width="18" height="5" rx="1"></rect>
                   <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4"></path>
                 </svg>
                 <a href="./features/workflow-archive.html">Archive and export workflows</a>
               </dt>
-              <dd>Archive or restore standalone workflows while keeping their saved versions and retained run history. Download multiple drafts together as one bundle.</dd>
+              <dd>Archive or restore standalone workflows while keeping their saved versions and retained runs. Move drafts in bundles and see which nodes need credentials after import.</dd>
             </div>
             <div>
               <dt>
@@ -138,7 +223,7 @@
                 </svg>
                 <a href="./features/internal-tables.html">Share data with Internal Tables</a>
               </dt>
-              <dd>Edit data in a spreadsheet-style grid, link rows across tables, and save filters as shared views. Use workflows to look up customers and record requests without connecting a separate database.</dd>
+              <dd>Organize tables in folders, edit typed fields in a spreadsheet-style grid, and save filters as shared views. Let flows look up and update the same records.</dd>
             </div>
             <div>
               <dt>
@@ -147,16 +232,7 @@
                 </svg>
                 <a href="./features/data-and-files.html">Merge data and handle files</a>
               </dt>
-              <dd>Combine up to four branches by row position or matching fields and trace the result back to its source rows. Read and write JSON files within a run, or convert files to Base64 and back.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5m-2.5 10v5m-2.5-2.5h5"></path>
-                </svg>
-                <a href="./features/ai-and-mcp.html">Use AI and connect MCP clients</a>
-              </dt>
-              <dd>Call models from a workflow or ask the editor’s assistant for draft changes. Build, run, and inspect workflows from an MCP client, or publish a workflow as an MCP tool.</dd>
+              <dd>Merge branches, compute grouped metrics, and keep named files available as a run moves between workers. Upload results to Google Drive or work with files in a Git repository.</dd>
             </div>
             <div>
               <dt>
@@ -177,7 +253,7 @@
                 </svg>
                 <a href="./features/self-hosting.html">Run on your own infrastructure</a>
               </dt>
-              <dd>Self-host with Docker Compose or Helm. Rust workers pull jobs from a shared PostgreSQL queue, so you can add workers as demand grows.</dd>
+              <dd>Self-host with Docker Compose or Helm, scale Rust workers with a shared PostgreSQL queue, and inspect system health from the Admin UI.</dd>
             </div>
             <div>
               <dt>
@@ -185,9 +261,9 @@
                   <path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8Z"></path>
                   <path d="M9 8.5a2.5 2.5 0 1 1 4.6 1.4c-.5.7-2.1 1.1-2.1 2.1m0 2.5h.01"></path>
                 </svg>
-                <a href="./features/in-app-help.html">In-app Help and clearer error reports</a>
+                <a href="./features/in-app-help.html">Find workflows and get in-app help</a>
               </dt>
-              <dd>Open the relevant User Guide article without leaving your work. Error messages stay visible until dismissed, and <strong>Copy error</strong> includes details such as the failed run and step when available.</dd>
+              <dd>Use the Quick menu to find tenant resources and run page actions. Open the relevant User Guide article where you work, or copy error details to share with a teammate.</dd>
             </div>
           </dl>
         </div>
