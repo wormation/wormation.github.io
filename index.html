@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="Wormation is open-source workflow automation you can self-host. Build and debug flows visually, run them from chat, and equip AI agents with reusable skills.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Wormation — Visual workflow automation you can self-host">
@@ -27,6 +28,7 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="#workflow">See the editor</a>
+          <a href="#demo">Demo</a>
           <a href="#features">Features</a>
           <a href="#name">Why the name</a>
           <a href="https://docs.wormation.com/">Docs</a>
@@ -67,6 +69,24 @@
               <a href="./assets/workflow-editor.webp">View full size</a>
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="demo" id="demo" aria-labelledby="demo-title">
+        <div class="wrap">
+          <div class="demo-intro">
+            <h2 id="demo-title">Demo</h2>
+            <p>Watch a short walkthrough of Wormation in action.</p>
+          </div>
+          <div class="video-frame">
+            <button class="video-consent" type="button" data-video-id="XTkkliit1h0" aria-label="Play the demo video. This loads the video player from YouTube">
+              <img src="./assets/demo-video.webp" width="1280" height="720" alt="First slide of the Wormation demo video: Draw the flow. Run it yourself." loading="lazy" decoding="async">
+              <span class="play-button" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z"></path></svg>
+              </span>
+            </button>
+          </div>
+          <p class="video-note">The video is hosted by YouTube and nothing is loaded from it until you press play. The player is then embedded from www.youtube-nocookie.com, which does not set tracking cookies.</p>
         </div>
       </section>
 
@@ -291,8 +311,25 @@
         <nav aria-label="Footer navigation">
           <a href="https://docs.wormation.com/">Documentation</a>
           <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a href="https://muench.dev/en/imprint">Imprint</a>
         </nav>
       </div>
     </footer>
+
+    <script>
+      document.querySelectorAll('.video-consent').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var frame = button.closest('.video-frame');
+          var player = document.createElement('iframe');
+          player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.videoId + '?autoplay=1&rel=0';
+          player.title = 'Wormation demo video';
+          player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.allowFullscreen = true;
+          frame.replaceChildren(player);
+          player.focus();
+        });
+      });
+    </script>
   </body>
 </html>
