@@ -358,6 +358,39 @@ h2 {
   line-height: 1.6;
 }
 
+.name-section {
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.name-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 1.4rem clamp(2rem, 5.5vw, 5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.name-grid h2 {
+  max-width: 15ch;
+}
+
+.name-copy p {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+
+.name-copy p + p {
+  margin-top: 1rem;
+}
+
+.name-copy {
+  color: var(--muted);
+}
+
+.name-copy strong {
+  color: var(--ink);
+}
+
 .feature-hero {
   padding-block: clamp(2.5rem, 6vw, 5rem);
 }
@@ -423,7 +456,7 @@ h2 {
 }
 
 @media (max-width: 50rem) {
-  .hero-intro, .inspect-grid, .feature-grid, .feature-detail-grid {
+  .hero-intro, .inspect-grid, .feature-grid, .feature-detail-grid, .name-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
