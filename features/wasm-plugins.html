@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Extend Wormation with WebAssembly nodes, distribute them as versioned plugin packages, and approve capabilities per tenant.">
+    <meta name="description" content="Build Wormation nodes as sandboxed WebAssembly plugins in Rust, JavaScript, or Python, with their own fields, icons, and credentials, and publish them to the Plugin Marketplace.">
     <link rel="canonical" href="https://wormation.com/features/wasm-plugins.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
-    <title>WebAssembly plugins | Wormation</title>
+    <title>Build WebAssembly plugins | Wormation</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -18,9 +18,13 @@
           <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="../#features">All features</a>
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
           <a href="https://docs.wormation.com/">Docs</a>
-          <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
         </nav>
       </div>
     </header>
@@ -28,21 +32,34 @@
     <main id="main">
       <header class="hero feature-hero">
         <div class="wrap">
-          <h1>Extend the editor with WebAssembly nodes</h1>
-          <p>Turn a team-specific transformation or integration into a reusable node with its own fields, inputs, and outputs.</p>
+          <h1>Build your own WebAssembly nodes</h1>
+          <p>Turn a team-specific transformation or integration into a reusable node with its own fields, icons, credentials, inputs, and outputs.</p>
         </div>
       </header>
       <div class="wrap feature-body">
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
-            <h2 id="how-title">Install and control access</h2>
-            <p>Build a WebAssembly component using the Rust SDK or the JavaScript or Python templates. Installation operators can provide nodes for all tenants; tenant administrators can upload versioned packages for their own workspace.</p>
-            <p>Review requested HTTP hosts and credential access before enabling a package. A saved workflow references a specific version and component digest, so enabling another release leaves existing workflows on their selected version.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/plugin-tutorial.html">Build a first plugin</a> or <a href="https://docs.wormation.com/wormation/latest/plugins.html">read about plugin capabilities</a>.</p>
+            <h2 id="how-title">Write, link, and publish</h2>
+            <p>Start from the Hello World templates for Rust, JavaScript, or Python and build a WebAssembly component with the Wormation plugin SDK. Describe fields, selects, dependent visibility, and validation in the manifest so the node gets a configuration form without rebuilding the Admin UI.</p>
+            <p>On a development server, link a local project directory for a tenant. Each rebuild refreshes the editor and later runs without uploading a package, and an invalid build leaves the last good build active.</p>
+            <p>Publish verified release assets with the Wormation plugin release action on GitHub. Administrators can then find the release in the <a href="./plugin-marketplace.html">Plugin Marketplace</a>.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/tutorials/plugin-tutorial.html">Build a first plugin</a>, <a href="https://docs.wormation.com/wormation/latest/development/sdk.html">read the SDK guide</a>, or <a href="https://docs.wormation.com/wormation/latest/marketplace/publish.html">publish a release</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
-            <h2 id="example-title">Reuse the same transformation</h2>
-            <p>Package an internal data transformation as a node. Editors can add it from the palette and set its parameters without copying the implementation into every workflow.</p>
+            <h2 id="example-title">Connect a self-hosted service</h2>
+            <p>Package a client for an internal API as a node. Define a credential type with a Service URL, so one package can connect to any number of instances without approving each host. Editors add the node from the palette and choose the connection. The plugin receives only the public fields, never the stored secrets.</p>
+          </section>
+        </div>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="creds-title">
+            <h2 id="creds-title">Credentials without secrets in the plugin</h2>
+            <p>Declare Bearer, Basic, or custom-header credentials, including fixed prefixes such as <code>Token</code>, or OAuth 2 client credentials and authorization code with PKCE. The worker adds authentication to outgoing requests and refreshes tokens. Several plugins can share saved connections through a versioned credential provider.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/development/plugin-auth.html">Add authentication to a plugin</a>.</p>
+          </section>
+          <section aria-labelledby="proto-title">
+            <h2 id="proto-title">Retries, batches, and file transfers</h2>
+            <p>Opt into per-node retry policies, execution time limits, field expressions, per-item outcomes, batched and paginated HTTP requests, and file transfers. Plugins can ship their own SVG icons, which the server checks against an allowlist. Existing packages keep working when the protocol evolves.</p>
+            <p>OpenTelemetry spans cover every plugin attempt and HTTP request.</p>
           </section>
         </div>
         <figure class="feature-screenshot">
@@ -56,8 +73,9 @@
         </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
+          <a href="./plugin-marketplace.html">Plugin Marketplace</a>
           <a href="./visual-workflow-builder.html">Visual workflow builder</a>
-          <a href="./multi-tenancy.html">Multi-tenancy and team access</a>
+          <a href="./security.html">Security and access control</a>
         </nav>
       </div>
     </main>

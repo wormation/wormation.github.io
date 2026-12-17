@@ -18,9 +18,13 @@
           <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="../#features">All features</a>
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
           <a href="https://docs.wormation.com/">Docs</a>
-          <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
         </nav>
       </div>
     </header>
@@ -39,7 +43,8 @@
             <p>The Rust server manages workflows and triggers. PostgreSQL stores workflow state and the job queue. Rust workers take jobs from that queue, execute the steps, and record the results.</p>
             <p>For a small installation, the server and worker can run together. For more execution capacity, run workers separately and add replicas as needed. In <strong>System overview</strong>, check worker connectivity and credential-key configuration, server CPU and memory use, and PostgreSQL statistics.</p>
             <p>Use <strong>Flow health</strong> in the Admin UI to check published versions, trigger status, dependencies, and recent production activity. From the command line, <strong>wormationctl</strong> checks API and workflow health, inspects runs, and manages tenants and memberships.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/deployment.html">Read the deployment and scaling guide</a> or <a href="https://docs.wormation.com/wormation/latest/wormationctl.html">explore the CLI</a>.</p>
+            <p>Dispatch runs and live status updates through Valkey/Redis or Kafka instead of PostgreSQL polling. Workers export OpenTelemetry spans for node attempts, plugin operations, HTTP requests, AI, and database calls, and can forward trace context to selected origins.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/setup/deployment.html">Read the deployment and scaling guide</a>, <a href="https://docs.wormation.com/wormation/latest/setup/queue-backends.html">choose a queue backend</a>, or <a href="https://docs.wormation.com/wormation/latest/setup/wormationctl.html">explore the CLI</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Handle a daily batch</h2>
@@ -69,6 +74,7 @@
           <a href="./multi-tenancy.html">Multi-tenancy and team access</a>
           <a href="./workflow-packages.html">Workflow packages</a>
           <a href="./ssh-commands.html">Approved SSH commands</a>
+          <a href="./security.html">Security and access control</a>
         </nav>
       </div>
     </main>

@@ -3,23 +3,41 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#081f33">
+    <meta name="theme-color" content="#052227">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Wormation is open-source workflow automation you can self-host. Build and debug flows visually, run them from chat, and equip AI agents with reusable skills.">
+    <meta name="description" content="Wormation is open-source workflow automation you can self-host. Build and debug flows visually, add integrations from the Plugin Marketplace, run flows from chat, and equip AI agents with reusable skills.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Wormation — Visual workflow automation you can self-host">
-    <meta property="og:description" content="Build and debug flows visually, run them from chat, and connect AI agents and everyday tools on your own infrastructure.">
+    <meta property="og:description" content="Build and debug flows visually, install integrations from the Plugin Marketplace, and connect AI agents and everyday tools on your own infrastructure.">
     <meta property="og:url" content="https://wormation.com/">
     <meta property="og:image" content="https://wormation.com/assets/workflow-editor.webp">
     <meta property="og:image:width" content="1800">
     <meta property="og:image:height" content="975">
     <meta property="og:image:alt" content="The Wormation workflow editor showing two branches of an order-routing flow">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://wormation.com/">
     <link rel="icon" type="image/svg+xml" href="./assets/wormation-favicon.svg">
+    <link rel="preload" href="./assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles.css">
+    <script type="speculationrules">
+      { "prerender": [{ "where": { "href_matches": "/features/*" }, "eagerness": "moderate" }] }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Wormation",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, Docker, Kubernetes",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://wormation.com/",
+        "codeRepository": "https://github.com/wormation/wormation",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
     <title>Wormation — Visual workflow automation you can self-host</title>
   </head>
-  <body>
+  <body class="home">
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -27,56 +45,382 @@
           <img src="./assets/wormation-logo.svg" alt="" width="220" height="48">
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="#workflow">See the editor</a>
-          <a href="#demo">Demo</a>
+          <a href="#tour">Tour</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#security">Security</a>
           <a href="#features">Features</a>
-          <a href="#name">Why the name</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
           <a href="https://docs.wormation.com/">Docs</a>
-          <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="headline">
+      <!-- Hero: the flow draws itself, then data moves through it. -->
+      <section class="hero home-hero" aria-labelledby="headline">
         <div class="wrap">
           <aside class="development-notice" aria-label="Project stability">
             <p><strong>Under heavy development.</strong> Major changes are underway. Features may break, and upgrades can require changes to existing workflows or integrations. Try Wormation in a test environment and <a href="https://github.com/wormation/wormation/releases">check the release notes</a> before upgrading.</p>
           </aside>
-          <div class="hero-intro">
-            <div>
-              <p class="project-label">Open-source workflow automation</p>
-              <h1 id="headline">Draw the flow.<br>Run it yourself.</h1>
-            </div>
-            <div class="hero-aside">
-              <p>Connect services on a visual canvas, test each step, and run your automations on your own infrastructure.</p>
+
+          <div class="hero-copy">
+            <h1 id="headline">Draw the flow.<br>Run it yourself.</h1>
+            <div class="hero-lede">
+              <p>Open-source workflow automation with a visual editor, Rust workers, and sandboxed WebAssembly plugins. On your own infrastructure.</p>
               <div class="actions">
-                <a class="button button-primary" href="https://docs.wormation.com/">Read the docs</a>
+                <a class="button button-primary" href="#quickstart">Run it locally</a>
                 <a class="button button-outline" href="https://github.com/wormation/wormation">View source</a>
               </div>
             </div>
           </div>
 
-          <figure class="hero-figure" id="workflow">
-            <div class="workbench">
-              <a class="screenshot hero-screenshot" href="./assets/workflow-editor.webp" aria-label="Open full-size screenshot of the workflow editor">
-                <img src="./assets/workflow-editor.webp" width="1800" height="975" alt="Order-routing workflow in the Wormation editor, branching into priority and standard queues before building a receipt" fetchpriority="high">
-              </a>
+          <figure class="flow-stage">
+            <div class="flow-chrome">
+              <span><strong>Order routing</strong> running in the flow editor</span>
+              <span class="run-state" id="run-state">Recorded run</span>
+              <button class="flow-toggle" type="button" id="flow-toggle" aria-pressed="false" hidden>Pause</button>
             </div>
-            <figcaption class="hero-caption">
-              <strong>Workflow editor</strong>
-              <span>Route incoming orders through priority or standard fulfillment.</span>
-              <a href="./assets/workflow-editor.webp">View full size</a>
-            </figcaption>
+            <div class="flow-scroll">
+            <video class="flow-video" id="flow-video" width="2240" height="632" muted loop playsinline preload="metadata" poster="./assets/flow-run-poster.webp" aria-describedby="flow-caption">
+              <source src="./assets/flow-run.mp4" type="video/mp4">
+              <source src="./assets/flow-run.webm" type="video/webm">
+            </video>
+            </div>
+            <figcaption class="flow-caption" id="flow-caption">A real execution, recorded in the Wormation editor. Four orders are split into items, two go to the priority queue and two to the standard queue, and all four join again to build receipts. Each connection shows how many items it carried.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="demo" id="demo" aria-labelledby="demo-title">
+      <!-- Product tour -->
+      <section class="section" id="tour" aria-labelledby="tour-title">
         <div class="wrap">
-          <div class="demo-intro">
-            <h2 id="demo-title">Demo</h2>
-            <p>Watch a short walkthrough of Wormation in action.</p>
+          <div class="section-head">
+            <h2 id="tour-title">Build, test, and operate in one place.</h2>
+            <p>Every screen below is the real Admin UI. Pick a task to see how it looks.</p>
+          </div>
+
+          <div class="tour" data-tabs>
+            <div class="tour-tabs" role="tablist" aria-label="Product tour" hidden>
+              <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="true">Editor</button>
+              <button role="tab" id="tab-inspector" aria-controls="panel-inspector" aria-selected="false" tabindex="-1">Run inspector</button>
+              <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1">Workflow Chat</button>
+              <button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">AI agents</button>
+              <button role="tab" id="tab-tables" aria-controls="panel-tables" aria-selected="false" tabindex="-1">Tables</button>
+              <button role="tab" id="tab-approvals" aria-controls="panel-approvals" aria-selected="false" tabindex="-1">Approvals</button>
+            </div>
+
+            <div class="tour-panel" id="panel-editor" role="tabpanel" aria-labelledby="tab-editor">
+              <div>
+                <h3>Draw the flow on a canvas</h3>
+                <p>Connect APIs, databases, and plugins. Loop over items in batches, branch with typed conditions, and build schedules without cron syntax. Other editors appear live, and conflicting edits are compared before anything is overwritten.</p>
+                <a class="more" href="./features/visual-workflow-builder.html">Visual workflow builder</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/workflow-editor.webp" data-lightbox>
+                  <img src="./assets/workflow-editor.webp" width="1800" height="975" alt="Order-routing workflow in the Wormation editor, branching into priority and standard queues before building a receipt" fetchpriority="high">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-inspector" role="tabpanel" aria-labelledby="tab-inspector">
+              <div>
+                <h3>See what each step did</h3>
+                <p>Follow the data through each branch and open the trace to see where time went. Pin sample data, test one node in isolation, pause at a breakpoint, or replay a past run.</p>
+                <a class="more" href="./features/workflow-debugging.html">Debugging tools</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/run-inspector.webp" data-lightbox>
+                  <img src="./assets/run-inspector.webp" width="1800" height="1560" alt="A successful order-routing run with receipt output alongside the canvas and the Trace timeline below it" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+              <div>
+                <h3>Talk to a published workflow</h3>
+                <p>Signed-in users start and continue conversations with published flows. An AI Agent keeps memory per conversation, so it can answer follow-up questions.</p>
+                <a class="more" href="./features/workflow-chat.html">Workflow Chat</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/workflow-chat.webp" data-lightbox>
+                  <img src="./assets/workflow-chat.webp" width="1800" height="1080" alt="Workflow Chat transcript with a shipping status and a follow-up delivery estimate for an order" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
+              <div>
+                <h3>Give agents skills and MCP tools</h3>
+                <p>Attach versioned instructions, choose exactly which MCP tools an agent may call, and validate its result against a JSON schema. Publish workflows as tools for external MCP clients.</p>
+                <a class="more" href="./features/ai-and-mcp.html">AI and MCP</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/ai-and-mcp.webp" data-lightbox>
+                  <img src="./assets/ai-and-mcp.webp" width="1800" height="1170" alt="AI Agent settings showing version 2 of the attached order-support skill and its required find_order tool alias" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-tables" role="tabpanel" aria-labelledby="tab-tables">
+              <div>
+                <h3>Keep shared data in Internal Tables</h3>
+                <p>Edit typed fields in a spreadsheet-style grid and save filters as shared views. Flows look up and update the same records, with revision checks.</p>
+                <a class="more" href="./features/internal-tables.html">Internal Tables</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/internal-tables.webp" data-lightbox>
+                  <img src="./assets/internal-tables.webp" width="1800" height="780" alt="Customer requests table with status, owner, order number, and follow-up columns in a saved view" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-approvals" role="tabpanel" aria-labelledby="tab-approvals">
+              <div>
+                <h3>Pause for a human decision</h3>
+                <p>An Approval step waits for an assigned reviewer, in the Approvals inbox or through signed Discord buttons. The flow branches on approval, rejection, or timeout.</p>
+                <a class="more" href="./features/integrations.html">Integrations and approvals</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/approvals.webp" data-lightbox>
+                  <img src="./assets/approvals.webp" width="1800" height="720" alt="Approvals inbox showing pending workflow requests with deadlines and Approve and Reject buttons" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plugins -->
+      <section class="section dark plugins" id="plugins" aria-labelledby="plugins-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="plugins-title">Integrations are plugins now.</h2>
+            <p>The base installation stays lean. GitHub, Slack, Notion, Google Sheets, and the rest ship as versioned WebAssembly packages that each tenant installs, reviews, and updates on its own schedule.</p>
+          </div>
+
+          <div class="plugin-demo">
+            <div class="code-panel">
+              <div class="code-bar">
+                <span>plugin-github/manifest.toml</span>
+                <span>TOML</span>
+              </div>
+<pre><code><span class="code-group" data-link="hosts" tabindex="0"><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"github"</span></span><span class="code-line"><span class="tok-key">version</span> = <span class="tok-str">"1.0.0"</span></span><span class="code-line"><span class="tok-key">kinds</span> = [<span class="tok-str">"github.repository"</span>, <span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">hosts</span> = [<span class="tok-str">"api.github.com"</span>]</span></span><span class="code-line"><span class="tok-key">protocol</span> = <span class="tok-str">"0.3.0"</span></span><span class="code-line"> </span><span class="code-group" data-link="exec" tabindex="0"><span class="code-line">[<span class="tok-key">execution</span>.<span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">automatic_retry</span> = <span class="tok-num">false</span></span><span class="code-line"><span class="tok-key">requires</span> = [<span class="tok-str">"expressions"</span>, <span class="tok-str">"batch"</span>, <span class="tok-str">"http"</span>]</span></span><span class="code-line"> </span><span class="code-group" data-link="creds" tabindex="0"><span class="code-line">[[<span class="tok-key">credential_types</span>]]</span><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"token"</span></span><span class="code-line"><span class="tok-key">label</span> = <span class="tok-str">"GitHub access token"</span></span><span class="code-line"><span class="tok-key">origin</span> = <span class="tok-str">"https://api.github.com"</span></span><span class="code-line"><span class="tok-key">fields</span> = [{ <span class="tok-key">name</span> = <span class="tok-str">"token"</span>, <span class="tok-sec">secret = true</span> }]</span><span class="code-line"><span class="tok-key">auth</span> = { <span class="tok-key">kind</span> = <span class="tok-str">"bearer"</span>, <span class="tok-key">token</span> = <span class="tok-str">"token"</span> }</span></span><span class="code-line"> </span><span class="code-group" data-link="sig" tabindex="0"><span class="code-line"><span class="tok-com"># plugin pack --signing-key release.seed</span></span><span class="code-line"><span class="tok-key">signature</span> = <span class="tok-str">"9f2c…e41a"</span>  <span class="tok-com"># Ed25519</span></span></span></code></pre>
+            </div>
+
+            <div class="review-card" aria-label="Example permission review for the GitHub plugin">
+              <div class="review-head">
+                <strong>Review permissions</strong>
+                <span>github 1.0.0 from github.com/wormation</span>
+              </div>
+              <ul class="review-list">
+                <li data-link="hosts">
+                  <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div><b>Network destinations</b><small>May call <code>api.github.com</code> over HTTPS. Private addresses stay blocked.</small></div>
+                </li>
+                <li data-link="creds">
+                  <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div><b>GitHub access token</b><small>The worker adds the bearer token. The plugin never reads the secret.</small></div>
+                </li>
+                <li data-link="exec">
+                  <svg class="check is-off" viewBox="0 0 16 16" aria-hidden="true"></svg>
+                  <div><b>Automatic retries off</b><small>Writes are not repeated after an interruption. Up to 15 items per batch.</small></div>
+                </li>
+                <li data-link="sig">
+                  <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div><b>Signature and hashes</b><small>Ed25519 signature over the manifest and component digest.</small></div>
+                </li>
+              </ul>
+              <div class="review-foot" aria-hidden="true">
+                <span class="primary">Install and enable</span>
+                <span class="secondary">Install disabled</span>
+              </div>
+            </div>
+          </div>
+          <p class="demo-hint">Point at a block in the manifest to see what an administrator approves for it.</p>
+
+          <ol class="lifecycle">
+            <li><h3>Find</h3><p>Search GitHub, Codeberg, Forgejo, GitLab, or a private Git source.</p></li>
+            <li><h3>Preview</h3><p>Check the exact release: source, signature, hashes, hosts, and credentials.</p></li>
+            <li><h3>Approve</h3><p>Grant hosts, credential types, and file transfers per installed node.</p></li>
+            <li><h3>Pin</h3><p>Published flows keep their plugin version until you publish a change.</p></li>
+            <li><h3>Upgrade</h3><p>Outdated versions are flagged. Review the upgrade on draft nodes, then publish.</p></li>
+          </ol>
+
+          <div class="plugin-footer">
+            <div>
+              <h3>Available in the Marketplace</h3>
+              <ul class="package-list">
+                <li>GitHub</li><li>GitLab</li><li>Forgejo</li><li>Slack</li><li>Discord</li><li>Telegram</li><li>Notion</li><li>Airtable</li><li>NocoDB</li><li>Todoist</li><li>WordPress</li><li>Home Assistant</li><li>Capacities</li><li>Postiz</li><li>Gmail</li><li>Google Sheets</li><li>Google Drive</li><li>Google Calendar</li><li>YouTube</li>
+              </ul>
+            </div>
+            <div class="actions">
+              <a class="button button-primary" href="https://github.com/topics/wormation-plugin">Browse plugins on GitHub</a>
+              <a class="button button-outline" href="./features/plugin-marketplace.html">How the Marketplace works</a>
+              <a class="button button-outline" href="./features/wasm-plugins.html">Build your own plugin</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture -->
+      <section class="section" id="architecture" aria-labelledby="arch-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="arch-title">One server. As many workers as you need.</h2>
+            <p>A Rust server owns flows and triggers. PostgreSQL holds state and the job queue. Rust workers claim jobs, run each step, and record the result.</p>
+          </div>
+          <div class="arch-grid">
+            <figure class="arch-diagram">
+              <svg viewBox="0 0 760 420" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+                <title id="arch-svg-title">Wormation deployment architecture</title>
+                <desc id="arch-svg-desc">Clients reach the server over the Admin UI, gRPC-Web, MCP, and webhooks. The server stores flows and queues jobs in PostgreSQL. Workers claim jobs from PostgreSQL, optionally dispatched through Valkey, Redis or Kafka, run plugins in a WebAssembly sandbox, and export OpenTelemetry traces.</desc>
+                <defs>
+                  <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 0 8 4 0 8z"/></marker>
+                </defs>
+                <rect class="box" x="10" y="20" width="150" height="56" rx="10"/><text class="t" x="26" y="45">Admin UI</text><text class="s" x="26" y="63">Editor, chat, approvals</text>
+                <rect class="box" x="10" y="92" width="150" height="56" rx="10"/><text class="t" x="26" y="117">MCP clients</text><text class="s" x="26" y="135">Flows as tools</text>
+                <rect class="box" x="10" y="164" width="150" height="56" rx="10"/><text class="t" x="26" y="189">wormationctl</text><text class="s" x="26" y="207">gRPC-Web API</text>
+                <rect class="box" x="10" y="236" width="150" height="56" rx="10"/><text class="t" x="26" y="261">Webhooks, events</text><text class="s" x="26" y="279">GitHub, MQTT, Kafka</text>
+                <path class="wire" d="M160 48 C200 48 200 150 238 150" marker-end="url(#arr)"/>
+                <path class="wire" d="M160 120 C200 120 200 150 238 150"/>
+                <path class="wire" d="M160 192 C200 192 200 150 238 150"/>
+                <path class="wire" d="M160 264 C200 264 200 150 238 150"/>
+                <rect class="box-strong" x="240" y="100" width="170" height="100" rx="12"/>
+                <text class="t-inv" x="258" y="132">Server</text><text class="s-inv" x="258" y="152">Rust. Flows, triggers,</text><text class="s-inv" x="258" y="168">tenants, credentials</text><text class="s-inv" x="258" y="184">sealed with a public key</text>
+                <rect class="box" x="240" y="270" width="170" height="80" rx="12"/>
+                <text class="t" x="258" y="300">PostgreSQL</text><text class="s" x="258" y="320">State and job queue</text><text class="s" x="258" y="336">per tenant</text>
+                <path class="wire" d="M325 200 V268" marker-end="url(#arr)"/>
+                <rect class="box" x="240" y="368" width="170" height="44" rx="10" stroke-dasharray="4 4"/>
+                <text class="s" x="256" y="386">Optional dispatch</text><text class="s" x="256" y="402">Valkey/Redis or Kafka</text>
+                <rect class="box" x="500" y="36" width="250" height="300" rx="14"/>
+                <text class="t" x="520" y="64">Workers</text><text class="s" x="584" y="64">scale out as replicas</text>
+                <rect class="box-strong" x="520" y="84" width="210" height="50" rx="10"/><text class="t-inv" x="536" y="106">Native nodes</text><text class="s-inv" x="536" y="123">HTTP, SQL, AI, files, SSH</text>
+                <rect class="box-sandbox" x="520" y="148" width="210" height="110" rx="10"/>
+                <text class="s-green" x="536" y="170">WebAssembly sandbox</text>
+                <rect class="box" x="536" y="182" width="84" height="28" rx="6"/><text class="s" x="548" y="200">github</text>
+                <rect class="box" x="630" y="182" width="84" height="28" rx="6"/><text class="s" x="642" y="200">slack</text>
+                <rect class="box" x="536" y="218" width="84" height="28" rx="6"/><text class="s" x="548" y="236">notion</text>
+                <rect class="box" x="630" y="218" width="84" height="28" rx="6"/><text class="s" x="642" y="236">your node</text>
+                <text class="s" x="520" y="284">Unseal credentials with the</text><text class="s" x="520" y="300">private key, enforce host and</text><text class="s" x="520" y="316">network rules per tenant</text>
+                <path class="wire" d="M410 310 C455 310 455 200 498 200" marker-start="url(#arr)"/>
+                <path class="wire-opt" d="M410 390 C470 390 470 300 498 300"/>
+                <rect class="box" x="500" y="356" width="250" height="56" rx="10"/>
+                <text class="t" x="520" y="380">OpenTelemetry</text><text class="s" x="520" y="398">Spans for nodes, plugins, HTTP, AI</text>
+                <path class="wire" d="M625 336 V354" marker-end="url(#arr)"/>
+              </svg>
+            </figure>
+            <dl class="facts">
+              <div><dt>Docker Compose or Helm</dt><dd>Version-pinned production Compose files ship with every release. Server, worker, and Admin UI images are verified before publication.</dd></div>
+              <div><dt>Scale by adding workers</dt><dd>Workers share the PostgreSQL queue. Dispatch through Valkey/Redis or Kafka when you need lower latency.</dd></div>
+              <div><dt>Observable by default</dt><dd>System overview shows worker health and queue state. OpenTelemetry spans cover every node attempt and HTTP call.</dd></div>
+              <div><dt>Automatable from day one</dt><dd>MCP server, gRPC-Web API, webhooks, and the <code>wormationctl</code> CLI.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section class="section section-flush" id="security" aria-labelledby="security-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="security-title">Secure by default, explicit by design.</h2>
+            <p>Every plugin permission is approved, every sign-in is recorded, and every backup is verified before restore.</p>
+          </div>
+          <ul class="security-grid">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4Z"/></svg>
+              <h3>Sandboxed plugins</h3>
+              <p>WebAssembly components with fuel and time limits. Hosts, credentials, and file transfers are granted per node and revoked before the next run.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+              <h3>Private networks closed</h3>
+              <p>Plugins reach public destinations only. An installation administrator opens single addresses or subnets per tenant.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-3-3 3-3m-1 5 3-3"/></svg>
+              <h3>Secrets stay on the host</h3>
+              <p>Credentials are sealed with a public key and unsealed only on workers, or resolved from Vault, OpenBao, AWS Secrets Manager, or 1Password Connect.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <h3>Single sign-on you can enforce</h3>
+              <p>OpenID Connect with group-to-role mapping. Tenant owners can require SSO. Logins are rate-limited and sessions are CSRF-protected.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>
+              <h3>Audit everything</h3>
+              <p>The audit log records the access channel of each event and failed password and SSO attempts. Export it as JSON.</p>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <h3>Verified recovery</h3>
+              <p>Encrypted tenant backups with authenticated manifests restore into new, inactive tenants for review before going live.</p>
+            </li>
+          </ul>
+          <p class="section-link"><a href="./features/security.html">Read how Wormation handles security</a></p>
+        </div>
+      </section>
+
+      <!-- Feature index -->
+      <section class="section section-flush" id="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="features-title">Everything in Wormation</h2>
+            <p>From the canvas to governance: every capability links to a detailed page. New releases ship often, so check the release notes for the latest changes. <a href="https://github.com/wormation/wormation/releases">Read the release notes</a></p>
+          </div>
+
+          <div class="feature-index">
+            <div class="feature-group">
+              <h3>Build</h3>
+              <ul>
+                <li><a href="./features/visual-workflow-builder.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9m4-6h2"/></svg><strong>Visual workflow builder</strong><span>Triggers, loops, schedules, live collaboration.</span></a></li>
+                <li><a href="./features/workflow-debugging.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="14" rx="5"/><path d="M9 6 7 3m8 3 2-3M7 10 3 8m4 6H3m5 3-4 3m13-10 4-2m-4 6h4m-5 3 4 3M7 11h10m-5 0v9"/></svg><strong>Step-by-step debugging</strong><span>Pinned data, isolated node tests, SQL and GraphQL runs.</span></a></li>
+                <li><a href="./features/internal-tables.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"/></svg><strong>Internal Tables</strong><span>Typed shared data with saved views.</span></a></li>
+                <li><a href="./features/data-and-files.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4l5 7m-9 7h4l5-7h9m-4-4 4 4-4 4"/></svg><strong>Data and files</strong><span>Merge branches, compute metrics, move files between workers.</span></a></li>
+                <li><a href="./features/workflow-packages.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg><strong>Packages and releases</strong><span>Publish related flows and call exact releases.</span></a></li>
+              </ul>
+            </div>
+            <div class="feature-group">
+              <h3>Connect</h3>
+              <ul>
+                <li><a href="./features/plugin-marketplace.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4Z"/></svg><strong>Plugin Marketplace</strong><span>Versioned integrations per tenant.</span></a></li>
+                <li><a href="./features/wasm-plugins.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4m8-8 5 4-5 4M14 4l-4 16"/></svg><strong>Build WebAssembly nodes</strong><span>Rust, JavaScript, or Python with local linking.</span></a></li>
+                <li><a href="./features/integrations.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10V4m6 6V4M7 10h10v3a5 5 0 0 1-5 5v3m0-3a5 5 0 0 1-5-5v-3Z"/></svg><strong>Integrations and approvals</strong><span>Apps, events, and human sign-off.</span></a></li>
+                <li><a href="./features/ai-and-mcp.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5"/></svg><strong>AI agents and MCP</strong><span>Skills, tool bindings, schema-checked results.</span></a></li>
+                <li><a href="./features/workflow-chat.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8ZM7 8h9m-9 4h6"/></svg><strong>Workflow Chat</strong><span>Conversations with published flows.</span></a></li>
+              </ul>
+            </div>
+            <div class="feature-group">
+              <h3>Operate</h3>
+              <ul>
+                <li><a href="./features/self-hosting.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01m4-9h6m-6 9h6"/></svg><strong>Self-hosting and scaling</strong><span>Compose, Helm, queue backends, tracing.</span></a></li>
+                <li><a href="./features/execution-history.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6 13h3l2-4 3 6 2-2h2"/></svg><strong>Execution history</strong><span>Filter, investigate, and retry runs.</span></a></li>
+                <li><a href="./features/environments-and-git.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10m12-8a7 7 0 0 1-7 7H6"/></svg><strong>Environments and Git</strong><span>Variables per stage, push and pull flows.</span></a></li>
+                <li><a href="./features/workflow-archive.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4"/></svg><strong>Archive and export</strong><span>Restore flows with history, move bundles.</span></a></li>
+                <li><a href="./features/ssh-commands.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><strong>Approved SSH commands</strong><span>Pinned hosts, no automatic replays.</span></a></li>
+                <li><a href="./features/in-app-help.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8M12 16.5h.01"/></svg><strong>Quick menu and help</strong><span>Find anything, read the guide in place.</span></a></li>
+              </ul>
+            </div>
+            <div class="feature-group">
+              <h3>Govern</h3>
+              <ul>
+                <li><a href="./features/security.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><strong>Security and access</strong><span>Permissions, audit, SSO, verified backups.</span></a></li>
+                <li><a href="./features/multi-tenancy.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/><path d="M6 7h1m-1 4h1m10-4h1m-1 4h1"/></svg><strong>Tenant workspaces</strong><span>Separate data, roles, and plugins per team.</span></a></li>
+                <li><a href="./features/credentials.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-3-3 3-3m-1 5 3-3"/></svg><strong>Credentials and secrets</strong><span>OAuth apps and external secret managers.</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo -->
+      <section class="section dark" id="demo" aria-labelledby="demo-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="demo-title">Watch the walkthrough.</h2>
+            <p>A short demo of building and running a flow in Wormation.</p>
           </div>
           <div class="video-frame">
             <button class="video-consent" type="button" data-video-id="XTkkliit1h0" aria-label="Play the demo video. This loads the video player from YouTube">
@@ -90,211 +434,52 @@
         </div>
       </section>
 
-      <section class="inspect" aria-labelledby="inspect-title">
-        <div class="wrap inspect-grid">
-          <div class="inspect-copy">
-            <h2 id="inspect-title">See what each step did.</h2>
-            <p>Follow the data through each branch, inspect what each step received and produced, and open the trace to see where time went. Pause a test run at a breakpoint or reuse data from a past run to retest one step.</p>
+      <!-- Quick start -->
+      <section class="section section-flush dark" id="quickstart" aria-labelledby="qs-title">
+        <div class="wrap quickstart">
+          <div>
+            <h2 id="qs-title">Running in three steps.</h2>
+            <p class="lede">Download the Compose file pinned to the latest release, set a database password and the first administrator, and start the stack.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html">Read the install guide</a>
+              <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/deployment.html">Deploy with Helm</a>
+            </div>
           </div>
-          <figure>
-            <a class="screenshot framed-screenshot" href="./assets/run-inspector.webp" aria-label="Open full-size screenshot of the run inspector">
-              <img src="./assets/run-inspector.webp" width="1800" height="1560" alt="A successful order-routing run with receipt output alongside the canvas and the Trace timeline below it" loading="lazy" decoding="async">
-            </a>
-            <figcaption class="screenshot-caption">
-              <span>The run inspector shows receipt output and the timing of each step.</span>
-              <a href="./assets/run-inspector.webp">View full size</a>
-            </figcaption>
-          </figure>
+          <ol class="steps">
+            <li>
+              <p class="step-title">Download the release files</p>
+              <div class="code-panel">
+                <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-1" hidden>Copy</button></div>
+<pre id="qs-1"><code><span class="tok-prompt">$ </span>TAG=$(curl -fsSL https://api.github.com/repos/wormation/wormation/releases/latest | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
+<span class="tok-prompt">$ </span>curl -fsSLO "https://raw.githubusercontent.com/wormation/wormation/${TAG}/docker/compose.production.yml"
+<span class="tok-prompt">$ </span>curl -fsSLO "https://raw.githubusercontent.com/wormation/wormation/${TAG}/docker/.env.production.example"
+<span class="tok-prompt">$ </span>umask 077 &amp;&amp; mv .env.production.example .env</code></pre>
+              </div>
+            </li>
+            <li>
+              <p class="step-title">Set the required values in <code>.env</code></p>
+              <div class="code-panel">
+                <div class="code-bar"><span>.env</span></div>
+<pre><code><span class="tok-key">POSTGRES_PASSWORD</span>=<span class="tok-com"># openssl rand -hex 32</span>
+<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_EMAIL</span>=<span class="tok-str">admin@example.com</span>
+<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_PASSWORD</span>=<span class="tok-com"># clear after first login</span></code></pre>
+              </div>
+            </li>
+            <li>
+              <p class="step-title">Start the stack</p>
+              <div class="code-panel">
+                <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-3" hidden>Copy</button></div>
+<pre id="qs-3"><code><span class="tok-prompt">$ </span>docker compose --env-file .env -f compose.production.yml up -d --wait</code></pre>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="feature-section" id="features" aria-labelledby="features-title">
-        <div class="wrap feature-grid">
-          <div class="feature-intro">
-            <h2 id="features-title">What you can do with Wormation</h2>
-            <p>Wormation 0.9.0 brings Workflow Chat, reusable AI Agent skills, and new integrations for calendars, tasks, and approvals.</p>
-            <a href="https://github.com/wormation/wormation/releases">Read the release notes</a>
-          </div>
-          <dl>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="3" width="6" height="6" rx="1"></rect>
-                  <rect x="15" y="9" width="6" height="6" rx="1"></rect>
-                  <rect x="3" y="15" width="6" height="6" rx="1"></rect>
-                  <path d="M9 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9m4-6h2"></path>
-                </svg>
-                <a href="./features/visual-workflow-builder.html">Build and trigger workflows visually</a>
-              </dt>
-              <dd>Connect APIs, databases, and other services on a canvas. Map trigger fields before the first run, then test with a sample. Start flows on demand, on a schedule, through webhooks, or from events.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="3" width="7" height="18" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="18" rx="1"></rect>
-                  <path d="M6 7h1m-1 4h1m10-4h1m-1 4h1"></path>
-                </svg>
-                <a href="./features/multi-tenancy.html">Give teams separate tenant workspaces</a>
-              </dt>
-              <dd>Keep workflows, credentials, tables, and execution history separate in one installation. Assign roles per tenant and switch between workspaces from the same account.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8ZM7 8h9m-9 4h6"></path>
-                </svg>
-                <a href="./features/workflow-chat.html">Talk to a workflow</a>
-              </dt>
-              <dd>Let signed-in users start and continue conversations with published workflows. Give an AI Agent memory for each conversation so it can handle follow-up questions.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5m-2.5 10v5m-2.5-2.5h5"></path>
-                </svg>
-                <a href="./features/ai-and-mcp.html">Give AI agents skills and MCP tools</a>
-              </dt>
-              <dd>Attach versioned instructions, choose which MCP tools an agent can call, and validate its final result against a JSON schema. Publish workflows as tools for external MCP clients.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M9 10V4m6 6V4M7 10h10v3a5 5 0 0 1-5 5v3m0-3a5 5 0 0 1-5-5v-3Zm-2 0h14"></path>
-                </svg>
-                <a href="./features/integrations.html">Connect apps and collect approvals</a>
-              </dt>
-              <dd>Connect to services such as Google Calendar, Todoist, NocoDB, GitHub, and Strava. Pause for a reviewer in the Approvals inbox or Discord before continuing.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="7" y="6" width="10" height="14" rx="5"></rect>
-                  <path d="M9 6 7 3m8 3 2-3M7 10 3 8m4 6H3m5 3-4 3m13-10 4-2m-4 6h4m-5 3 4 3M7 11h10m-5 0v9"></path>
-                </svg>
-                <a href="./features/workflow-debugging.html">Debug one step at a time</a>
-              </dt>
-              <dd>Test a draft before publishing, inspect its run timings, and retest a node without rerunning the whole workflow.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                  <path d="M6 13h3l2-4 3 6 2-2h2"></path>
-                </svg>
-                <a href="./features/execution-history.html">Monitor and recover workflow runs</a>
-              </dt>
-              <dd>Filter executions across a tenant, investigate failures, and retry eligible runs. Choose how much step data to retain for future troubleshooting.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9M8 5.25l8 4.5"></path>
-                </svg>
-                <a href="./features/workflow-packages.html">Publish and reuse workflows</a>
-              </dt>
-              <dd>Keep draft edits separate from published versions. In Library, publish related workflows as a package and call a specific release from another workflow. Set variables per environment.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <circle cx="6" cy="5" r="2"></circle>
-                  <circle cx="6" cy="19" r="2"></circle>
-                  <circle cx="18" cy="7" r="2"></circle>
-                  <path d="M6 7v10m12-8a7 7 0 0 1-7 7H6"></path>
-                </svg>
-                <a href="./features/environments-and-git.html">Manage environments and sync workflows with Git</a>
-              </dt>
-              <dd>Set non-secret variables per environment. Push published workflows to a Git repository and pull repository changes back as drafts for review.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <circle cx="8" cy="9" r="4"></circle>
-                  <path d="m11 12 8 8m-3-3 3-3m-1 5 3-3"></path>
-                </svg>
-                <a href="./features/credentials.html">Manage credentials and external secrets</a>
-              </dt>
-              <dd>Reuse encrypted credentials, see which workflows depend on them, or resolve secrets at runtime from Vault, OpenBao, or AWS Secrets Manager.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4Z"></path>
-                </svg>
-                <a href="./features/wasm-plugins.html">Extend the editor with WebAssembly nodes</a>
-              </dt>
-              <dd>Package custom nodes with their own fields and ports. Enable specific releases per tenant and approve the hosts and HTTP credentials each package can use.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="4" width="18" height="5" rx="1"></rect>
-                  <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4"></path>
-                </svg>
-                <a href="./features/workflow-archive.html">Archive and export workflows</a>
-              </dt>
-              <dd>Archive or restore standalone workflows while keeping their saved versions and retained runs. Move drafts in bundles and see which nodes need credentials after import.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                  <path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"></path>
-                </svg>
-                <a href="./features/internal-tables.html">Share data with Internal Tables</a>
-              </dt>
-              <dd>Organize tables in folders, edit typed fields in a spreadsheet-style grid, and save filters as shared views. Let flows look up and update the same records.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M3 5h4l5 7m-9 7h4l5-7h9m-4-4 4 4-4 4"></path>
-                </svg>
-                <a href="./features/data-and-files.html">Merge data and handle files</a>
-              </dt>
-              <dd>Merge branches, compute grouped metrics, and keep named files available as a run moves between workers. Upload results to Google Drive or work with files in a Git repository.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                  <path d="m7 9 3 3-3 3m6 0h4"></path>
-                </svg>
-                <a href="./features/ssh-commands.html">Run approved SSH commands</a>
-              </dt>
-              <dd>Run operator-approved commands on known SSH hosts. Interrupted commands aren’t automatically run again.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <rect x="3" y="4" width="18" height="7" rx="2"></rect>
-                  <rect x="3" y="13" width="18" height="7" rx="2"></rect>
-                  <path d="M7 7.5h.01M7 16.5h.01m4-9h6m-6 9h6"></path>
-                </svg>
-                <a href="./features/self-hosting.html">Run on your own infrastructure</a>
-              </dt>
-              <dd>Self-host with Docker Compose or Helm, scale Rust workers with a shared PostgreSQL queue, and inspect system health from the Admin UI.</dd>
-            </div>
-            <div>
-              <dt>
-                <svg class="feature-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8Z"></path>
-                  <path d="M9 8.5a2.5 2.5 0 1 1 4.6 1.4c-.5.7-2.1 1.1-2.1 2.1m0 2.5h.01"></path>
-                </svg>
-                <a href="./features/in-app-help.html">Find workflows and get in-app help</a>
-              </dt>
-              <dd>Use the Quick menu to find tenant resources and run page actions. Open the relevant User Guide article where you work, or copy error details to share with a teammate.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="name-section" id="name" aria-labelledby="name-title">
+      <!-- Name -->
+      <section class="section" id="name" aria-labelledby="name-title">
         <div class="wrap name-grid">
-          <div class="name-intro">
-            <h2 id="name-title">Why the name Wormation?</h2>
-          </div>
+          <h2 id="name-title">Why the name Wormation?</h2>
           <div class="name-copy">
             <p>The project originally went by the name <strong>Rustmation</strong>, after the super-fast Rust-powered server backend. To avoid a brand conflict, it was renamed — and <strong>Wormation</strong> was born.</p>
             <p>Wormation is a combination of <strong>“<a href="https://www.worms.de">Worms</a>”</strong> — my hometown — and <strong>automation</strong>. The Latin name of Worms is <em>Wormatia</em>, which is also the name of the local football club, <a href="https://www.wormatia.de">Wormatia Worms</a>, where I do a lot of automation work as a volunteer.</p>
@@ -307,21 +492,118 @@
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span>Wormation · MIT-licensed</span>
+        <span>Wormation is MIT-licensed open source.</span>
         <nav aria-label="Footer navigation">
           <a href="https://docs.wormation.com/">Documentation</a>
           <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a href="https://github.com/wormation/wormation/releases">Release notes</a>
           <a href="https://muench.dev/en/imprint">Imprint</a>
         </nav>
       </div>
     </footer>
 
-    <script>
-      document.querySelectorAll('.video-consent').forEach(function (button) {
-        button.addEventListener('click', function () {
-          var frame = button.closest('.video-frame');
-          var player = document.createElement('iframe');
-          player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.videoId + '?autoplay=1&rel=0';
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+      <form method="dialog">
+        <span id="lightbox-caption"></span>
+        <button type="submit">Close</button>
+      </form>
+      <img id="lightbox-img" alt="">
+    </dialog>
+
+    <script type="module">
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const withTransition = (update) =>
+        document.startViewTransition && !reduceMotion.matches ? document.startViewTransition(update) : update();
+
+      // Hero recording: play only when motion is welcome and the video is on screen.
+      const video = document.getElementById('flow-video');
+      const toggle = document.getElementById('flow-toggle');
+      const runState = document.getElementById('run-state');
+      let userPaused = reduceMotion.matches;
+      const render = () => {
+        toggle.setAttribute('aria-pressed', String(userPaused));
+        toggle.textContent = userPaused ? 'Play' : 'Pause';
+        runState.textContent = userPaused ? 'Paused' : 'Recorded run';
+      };
+      toggle.hidden = false;
+      render();
+      toggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        userPaused ? video.pause() : video.play().catch(() => {});
+        render();
+      });
+      new IntersectionObserver(([entry]) => {
+        if (userPaused) return;
+        entry.isIntersecting ? video.play().catch(() => {}) : video.pause();
+      }, { threshold: 0.25 }).observe(video);
+
+      // Tabs (WAI-ARIA tabs pattern, automatic activation).
+      document.querySelectorAll('[data-tabs]').forEach((root) => {
+        const list = root.querySelector('[role="tablist"]');
+        const tabs = [...list.querySelectorAll('[role="tab"]')];
+        const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+        document.documentElement.classList.add('js');
+        list.hidden = false;
+        const select = (index, focus) => {
+          withTransition(() => {
+            tabs.forEach((t, i) => {
+              const on = i === index;
+              t.setAttribute('aria-selected', String(on));
+              t.tabIndex = on ? 0 : -1;
+              panels[i].hidden = !on;
+            });
+          });
+          if (focus) tabs[index].focus();
+        };
+        panels.forEach((p, i) => { p.hidden = i !== 0; p.tabIndex = 0; });
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => select(i));
+          tab.addEventListener('keydown', (e) => {
+            const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+            if (!(e.key in keys)) return;
+            e.preventDefault();
+            select((keys[e.key] + tabs.length) % tabs.length, true);
+          });
+        });
+      });
+
+      // Lightbox for screenshots. The link still opens the full image without JavaScript.
+      const box = document.getElementById('lightbox');
+      const boxImg = document.getElementById('lightbox-img');
+      const boxCaption = document.getElementById('lightbox-caption');
+      document.querySelectorAll('[data-lightbox]').forEach((link) => {
+        const img = link.querySelector('img');
+        link.setAttribute('aria-label', `Enlarge screenshot: ${img.alt}`);
+        link.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+          e.preventDefault();
+          boxImg.src = link.href;
+          boxImg.alt = img.alt;
+          boxCaption.textContent = img.alt;
+          box.showModal();
+        });
+      });
+      box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+
+      // Copy buttons.
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        if (!navigator.clipboard) return;
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          const text = document.getElementById(button.dataset.copy).innerText.replace(/^\$ /gm, '');
+          await navigator.clipboard.writeText(text);
+          button.textContent = 'Copied';
+          button.dataset.copied = '';
+          setTimeout(() => { button.textContent = 'Copy'; delete button.dataset.copied; }, 1800);
+        });
+      });
+
+      // Privacy-friendly YouTube embed, loaded only on request.
+      document.querySelectorAll('.video-consent').forEach((button) => {
+        button.addEventListener('click', () => {
+          const frame = button.closest('.video-frame');
+          const player = document.createElement('iframe');
+          player.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1&rel=0`;
           player.title = 'Wormation demo video';
           player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
           player.referrerPolicy = 'strict-origin-when-cross-origin';

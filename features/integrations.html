@@ -18,9 +18,13 @@
           <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-          <a href="../#features">All features</a>
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
           <a href="https://docs.wormation.com/">Docs</a>
-          <a href="https://github.com/wormation/wormation">GitHub</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
         </nav>
       </div>
     </header>
@@ -35,12 +39,13 @@
       <div class="wrap feature-body">
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
-            <h2 id="how-title">Use built-in triggers and actions</h2>
+            <h2 id="how-title">Use Marketplace packages and built-in triggers</h2>
+            <p>Service integrations are installed per tenant from the <a href="./plugin-marketplace.html">Plugin Marketplace</a>. New flows use Marketplace packages for GitHub, GitLab, Forgejo, Slack, Discord, Telegram, Notion, Airtable, Gmail, Google Sheets, Drive, and Calendar, and more. Existing native nodes keep running, and the editor can preview a replacement in a draft.</p>
             <p>Start a flow when a matching <strong>GitHub</strong> issue event arrives or a linked athlete records a <strong>Strava</strong> activity. Read repository and pull request details from <strong>Forgejo</strong>, or fetch a file at a specific ref.</p>
             <p>List, create, and update <strong>Google Calendar</strong> events. Create or read <strong>Todoist</strong> tasks, look up and update <strong>NocoDB</strong> records, and save notes, objects, or links to <strong>Capacities</strong>.</p>
             <p>Read entity state from <strong>Home Assistant</strong>, find and read <strong>WordPress</strong> posts as plain text, or list liked videos for the authorized <strong>YouTube</strong> account.</p>
             <p>Use an <strong>Approval</strong> step to pause for an assigned reviewer. They can decide from the Admin UI’s <strong>Approvals</strong> inbox. Branch on approval, rejection, or timeout.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/integrations.html">Explore integration setup</a>.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes/integrations/index.html">Explore integration setup</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Review a post in Discord</h2>
@@ -67,6 +72,7 @@
         </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
+          <a href="./plugin-marketplace.html">Plugin Marketplace</a>
           <a href="./credentials.html">Credentials and external secrets</a>
           <a href="./visual-workflow-builder.html">Visual workflow builder</a>
           <a href="./data-and-files.html">Data and files</a>

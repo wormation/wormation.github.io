@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Install service integrations as versioned Wormation plugins from GitHub, Codeberg, Forgejo, GitLab, or a private Git source, and review their permissions per tenant.">
+    <link rel="canonical" href="https://wormation.com/features/plugin-marketplace.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Plugin Marketplace | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Install integrations from the Plugin Marketplace</h1>
+          <p>Keep the base installation lean. Add integrations such as GitHub, Slack, or Google Sheets only to the tenants that need them, and update them on their own release cycle.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="why-title">
+            <h2 id="why-title">Why integrations are plugins</h2>
+            <p>The server and workers contain what every flow needs: the execution engine, triggers, the generic <strong>HTTP Request</strong> and <strong>GraphQL</strong> nodes, data and flow control, AI nodes, credential storage, and approvals. Service-specific code is installed only in the tenants that use it, so there is less code to review, patch, and secure.</p>
+            <p>External APIs change often. Each plugin has its own version, so a maintainer can publish a fix for a changed endpoint and an administrator can install it without redeploying servers or workers. You can also upgrade Wormation without waiting for every integration.</p>
+            <p>Marketplace packages now cover GitHub, GitLab, Forgejo, Slack, Discord, Telegram, Notion, Airtable, NocoDB, Todoist, WordPress, Home Assistant, Capacities, Postiz, Gmail, Google Sheets, Google Drive, Google Calendar, and YouTube. Existing native nodes keep running.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/marketplace/index.html">Read the Marketplace overview</a> or <a href="https://docs.wormation.com/wormation/latest/marketplace/plugins.html">install and manage plugins</a></p>
+            <p><a href="https://github.com/topics/wormation-plugin">Browse plugins tagged <code>wormation-plugin</code> on GitHub</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Ship an API change as a plugin update</h2>
+            <p>A service announces an API change and its plugin maintainer publishes a new release. Wormation marks the installed version as <strong>Outdated</strong>. An administrator previews the hashes, signature, and permissions, then installs the new version while servers and workers keep running.</p>
+            <p>Editors review the upgrade for selected draft nodes, optionally with field mappings suggested by the Flow assistant, then test and publish. Rolling back means publishing the previous version again.</p>
+          </section>
+        </div>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="find-title">
+            <h2 id="find-title">Find and preview releases</h2>
+            <p>Search GitHub, the default source, or register Forgejo instances such as Codeberg, GitLab instances, and private HTTPS Git sources. Results show the source forge and mark official Wormation repositories. Before installing, preview the exact package, compare its permissions with other versions, and install versions side by side.</p>
+            <p>When a GitHub search is rate-limited, the Marketplace shows the remaining quota and when to retry, and labels cached results.</p>
+          </section>
+          <section aria-labelledby="control-title">
+            <h2 id="control-title">Approve what each plugin may do</h2>
+            <p>Tenant administrators approve requested hosts, credential types, file uploads and downloads, and approval notifications for each installed node. Private network addresses stay blocked unless an installation administrator allows them for the tenant.</p>
+            <p>Each installed version shows its nodes, the flows and credentials that use it, and whether it can be removed safely.</p>
+          </section>
+        </div>
+        <section class="feature-steps" aria-labelledby="replace-title">
+          <h2 id="replace-title">Move existing flows at your own pace</h2>
+          <p>New flows use Marketplace packages. Saved flows keep their native nodes and published versions stay pinned. In the editor or over MCP, preview a replacement for a draft node. The preview keeps the saved credential where possible and asks you to choose an account explicitly where needed.</p>
+        </section>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./wasm-plugins.html">Build your own WebAssembly nodes</a>
+          <a href="./integrations.html">Integrations and approvals</a>
+          <a href="./security.html">Security and access control</a>
+          <a href="./credentials.html">Credentials and external secrets</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

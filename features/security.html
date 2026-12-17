@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="How Wormation protects self-hosted workflow automation: sandboxed plugins with explicit permissions, private network controls, audit logs, single sign-on, and encrypted tenant backups.">
+    <link rel="canonical" href="https://wormation.com/features/security.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Security and access control | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Keep access, plugins, and data under control</h1>
+          <p>Wormation runs on your infrastructure, and each tenant decides what its plugins may reach. Sign-ins, changes, and backups are recorded and verified.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="plugins-title">
+            <h2 id="plugins-title">Sandboxed plugins with explicit permissions</h2>
+            <p>Plugins run as WebAssembly components inside worker limits. A tenant administrator approves each host, credential type, file transfer, and approval notification for an installed node. Revoking a permission takes effect before the next execution, including queued runs.</p>
+            <p>The install preview shows the source, signature, hashes, requested hosts, and credential access of the exact release. Secrets, secret paths, and stored webhook URLs stay on the host. Plugins see only public connection fields.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/setup/security.html">Read the security guide</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Reach one internal service</h2>
+            <p>Installed plugins can reach public destinations only. To let a plugin call an internal HTTPS service, an installation administrator adds that single address or subnet under <strong>Network access</strong> for the tenant. Disabling the rule withdraws access for later invocations. Workers can also block HTTP Request nodes from private and cloud metadata addresses.</p>
+          </section>
+        </div>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="access-title">
+            <h2 id="access-title">Sign-in and audit</h2>
+            <p>Configure, test, and activate OpenID Connect, and let tenant owners require single sign-on. Sessions use HTTP-only cookies with CSRF protection, and login attempts are rate-limited.</p>
+            <p>The tenant audit log records the access channel of each event, along with failed password and single sign-on attempts. The MCP authorization page lists the tenant, redirect URL, and each requested permission in plain language.</p>
+          </section>
+          <section aria-labelledby="data-title">
+            <h2 id="data-title">Secrets and recovery</h2>
+            <p>Encrypt credentials in Wormation or resolve them at runtime from Vault, OpenBao, AWS Secrets Manager, or 1Password Connect. Discord approvals and replies verify the responder before a waiting run resumes.</p>
+            <p>Download encrypted tenant backups with verified manifests and restore them into new, inactive tenants. Deleting a tenant prepares a downloadable recovery point and asks for the typed tenant slug. Administrators see when a security update or a withdrawn release affects their installation.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/setup/backup-restore.html">Back up and restore tenants</a>.</p>
+          </section>
+        </div>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./plugin-marketplace.html">Plugin Marketplace</a>
+          <a href="./multi-tenancy.html">Multi-tenancy and team access</a>
+          <a href="./credentials.html">Credentials and external secrets</a>
+          <a href="./self-hosting.html">Self-hosting and scaling</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>
