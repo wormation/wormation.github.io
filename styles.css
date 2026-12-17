@@ -573,16 +573,95 @@
     background: #1e1e2e;
   }
 
+  /* Slider of recorded runs: native scroll snapping, JavaScript only syncs tabs and playback. */
+  .run-tabs {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    & button {
+      flex: none;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--on-dark-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover { color: var(--on-dark); }
+
+      &[aria-selected="true"] {
+        color: var(--abyss);
+        background: var(--lime);
+      }
+    }
+  }
+
+  .run-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+
+    & .run-state { margin-right: 0.5rem; }
+    & [data-prev], & [data-next] { min-width: 2rem; font-size: 1rem; line-height: 1; }
+  }
+
+  .run-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+    &:focus-visible { outline-offset: -3px; }
+  }
+
+  .run-slide {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    min-width: 0;
+  }
+
+  .node-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.6rem;
+    list-style: none;
+
+    & li {
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--line-dark);
+      border-radius: 999px;
+      color: var(--on-dark);
+      font-size: 0.76rem;
+    }
+
+    & .run-note {
+      border-color: color-mix(in oklab, var(--rust) 45%, transparent);
+      color: #ffb366;
+    }
+  }
+
   @media (max-width: 40rem) {
-    .flow-scroll { overflow-x: auto; scrollbar-width: thin; }
-    .flow-video { width: 44rem; max-width: none; }
+    .run-controls .run-state { display: none; }
   }
 
   .flow-caption {
-    padding: 0.8rem 1rem 0.9rem;
+    padding: 0.8rem 1rem 0.95rem;
     border-top: 1px solid var(--line-dark);
     color: var(--on-dark-muted);
-    font-size: 0.82rem;
+    font-size: 0.86rem;
+
+    & p { max-width: 90ch; }
+    & strong { color: var(--on-dark); font-weight: 650; }
   }
 
   /* ---------- Tour ---------- */

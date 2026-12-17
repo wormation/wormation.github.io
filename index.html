@@ -75,20 +75,53 @@
             </div>
           </div>
 
-          <figure class="flow-stage">
+          <div class="flow-stage run-slider" data-slider aria-roledescription="carousel" aria-label="Recorded workflow runs">
             <div class="flow-chrome">
-              <span><strong>Order routing</strong> running in the flow editor</span>
-              <span class="run-state" id="run-state">Recorded run</span>
-              <button class="flow-toggle" type="button" id="flow-toggle" aria-pressed="false" hidden>Pause</button>
+              <div class="run-tabs" role="tablist" aria-label="Choose a recorded run">
+                <button role="tab" id="run-tab-1" aria-controls="run-1" aria-selected="true">Order routing</button>
+                <button role="tab" id="run-tab-2" aria-controls="run-2" aria-selected="false" tabindex="-1">Country digest</button>
+                <button role="tab" id="run-tab-3" aria-controls="run-3" aria-selected="false" tabindex="-1">Sales report</button>
+              </div>
+              <div class="run-controls">
+                <span class="run-state" id="run-state">Real runs, recorded in the editor</span>
+                <button class="flow-toggle" type="button" data-prev aria-label="Previous run" hidden>‹</button>
+                <button class="flow-toggle" type="button" data-next aria-label="Next run" hidden>›</button>
+                <button class="flow-toggle" type="button" id="flow-toggle" aria-pressed="false" hidden>Pause</button>
+              </div>
             </div>
-            <div class="flow-scroll">
-            <video class="flow-video" id="flow-video" width="2240" height="632" muted loop playsinline preload="metadata" poster="./assets/flow-run-poster.webp" aria-describedby="flow-caption">
-              <source src="./assets/flow-run.mp4" type="video/mp4">
-              <source src="./assets/flow-run.webm" type="video/webm">
-            </video>
+            <div class="run-track" tabindex="0" aria-label="Recorded runs, scroll sideways for more">
+              <figure class="run-slide" id="run-1" role="tabpanel" aria-labelledby="run-tab-1">
+                <video class="flow-video" width="2240" height="632" muted playsinline preload="auto" poster="./assets/runs/order-routing-poster.webp" aria-label="Recorded run of the Order routing flow">
+                  <source src="./assets/runs/order-routing.mp4" type="video/mp4">
+                  <source src="./assets/runs/order-routing.webm" type="video/webm">
+                </video>
+                <figcaption class="flow-caption">
+                  <p><strong>Order routing.</strong> Four orders are split into items. If sends two to the priority queue and two to the standard queue, and Merge joins all four to build receipts.</p>
+                  <ul class="node-chips" aria-label="Nodes in this flow"><li>Split Out</li><li>Edit Fields</li><li>If</li><li>Merge</li></ul>
+                </figcaption>
+              </figure>
+              <figure class="run-slide" id="run-2" role="tabpanel" aria-labelledby="run-tab-2">
+                <video class="flow-video" width="2240" height="632" muted playsinline preload="none" poster="./assets/runs/country-digest-poster.webp" aria-label="Recorded run of the Country digest flow with a GraphQL call, a loop container with two steps, and a logger">
+                  <source src="./assets/runs/country-digest.mp4" type="video/mp4">
+                  <source src="./assets/runs/country-digest.webm" type="video/webm">
+                </video>
+                <figcaption class="flow-caption">
+                  <p><strong>Country digest.</strong> GraphQL queries a public countries API. Inside the loop container, each batch of ten countries runs through two steps: Edit Fields formats a line, then Filter keeps the euro countries. 26 of 53 leave the loop, Aggregate collects them, and Log records the digest in the run.</p>
+                  <ul class="node-chips" aria-label="Nodes in this flow"><li>GraphQL</li><li>Split Out</li><li>Loop over items</li><li>Edit Fields</li><li>Filter</li><li>Aggregate</li><li>Log</li><li class="run-note">Loop batches shown at 4× speed</li></ul>
+                </figcaption>
+              </figure>
+              <figure class="run-slide" id="run-3" role="tabpanel" aria-labelledby="run-tab-3">
+                <video class="flow-video" width="2240" height="632" muted playsinline preload="none" poster="./assets/runs/sales-report-poster.webp" aria-label="Recorded run of the Regional sales report flow">
+                  <source src="./assets/runs/sales-report.mp4" type="video/mp4">
+                  <source src="./assets/runs/sales-report.webm" type="video/webm">
+                </video>
+                <figcaption class="flow-caption">
+                  <p><strong>Regional sales report.</strong> Compute Metrics totals eight sales per region, Filter keeps the three regions above 1,000 €, and Log records them in the run.</p>
+                  <ul class="node-chips" aria-label="Nodes in this flow"><li>Split Out</li><li>Compute Metrics</li><li>Filter</li><li>Log</li></ul>
+                </figcaption>
+              </figure>
             </div>
-            <figcaption class="flow-caption" id="flow-caption">A real execution, recorded in the Wormation editor. Four orders are split into items, two go to the priority queue and two to the standard queue, and all four join again to build receipts. Each connection shows how many items it carried.</figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -515,27 +548,65 @@
       const withTransition = (update) =>
         document.startViewTransition && !reduceMotion.matches ? document.startViewTransition(update) : update();
 
-      // Hero recording: play only when motion is welcome and the video is on screen.
-      const video = document.getElementById('flow-video');
+      // Hero slider of recorded runs. Only the visible run plays; at its end the next one starts.
+      const slider = document.querySelector('[data-slider]');
+      const track = slider.querySelector('.run-track');
+      const slides = [...slider.querySelectorAll('.run-slide')];
+      const videos = slides.map((s) => s.querySelector('video'));
+      const runTabs = [...slider.querySelectorAll('[role="tab"]')];
       const toggle = document.getElementById('flow-toggle');
-      const runState = document.getElementById('run-state');
+      let active = 0;
       let userPaused = reduceMotion.matches;
-      const render = () => {
+      let onScreen = false;
+
+      const playActive = () => {
+        videos.forEach((v, i) => {
+          if (i !== active) { v.pause(); v.currentTime = 0; }
+        });
+        const video = videos[active];
+        if (!userPaused && onScreen) { video.preload = 'auto'; video.play().catch(() => {}); }
+        else video.pause();
+      };
+      const show = (index, { scroll = true, focus = false } = {}) => {
+        active = (index + slides.length) % slides.length;
+        runTabs.forEach((t, i) => {
+          t.setAttribute('aria-selected', String(i === active));
+          t.tabIndex = i === active ? 0 : -1;
+        });
+        if (scroll) track.scrollTo({ left: slides[active].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        if (focus) runTabs[active].focus();
+        playActive();
+      };
+      const renderToggle = () => {
         toggle.setAttribute('aria-pressed', String(userPaused));
         toggle.textContent = userPaused ? 'Play' : 'Pause';
-        runState.textContent = userPaused ? 'Paused' : 'Recorded run';
       };
-      toggle.hidden = false;
-      render();
-      toggle.addEventListener('click', () => {
-        userPaused = !userPaused;
-        userPaused ? video.pause() : video.play().catch(() => {});
-        render();
+
+      slider.querySelectorAll('[hidden]').forEach((el) => { el.hidden = false; });
+      renderToggle();
+      toggle.addEventListener('click', () => { userPaused = !userPaused; renderToggle(); playActive(); });
+      slider.querySelector('[data-prev]').addEventListener('click', () => show(active - 1));
+      slider.querySelector('[data-next]').addEventListener('click', () => show(active + 1));
+      runTabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => show(i));
+        tab.addEventListener('keydown', (e) => {
+          const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: runTabs.length - 1 };
+          if (!(e.key in keys)) return;
+          e.preventDefault();
+          show(keys[e.key], { focus: true });
+        });
       });
-      new IntersectionObserver(([entry]) => {
-        if (userPaused) return;
-        entry.isIntersecting ? video.play().catch(() => {}) : video.pause();
-      }, { threshold: 0.25 }).observe(video);
+      videos.forEach((v) => v.addEventListener('ended', () => show(active + 1)));
+      // Swiping or scrolling the track selects the slide that snapped into view.
+      let scrollTimer;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const index = Math.round(track.scrollLeft / track.clientWidth);
+          if (index !== active) show(index, { scroll: false });
+        }, 120);
+      }, { passive: true });
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; playActive(); }, { threshold: 0.25 }).observe(track);
 
       // Tabs (WAI-ARIA tabs pattern, automatic activation).
       document.querySelectorAll('[data-tabs]').forEach((root) => {
