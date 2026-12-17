@@ -137,6 +137,8 @@
             <div class="tour-tabs" role="tablist" aria-label="Product tour" hidden>
               <button role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="true">Editor</button>
               <button role="tab" id="tab-inspector" aria-controls="panel-inspector" aria-selected="false" tabindex="-1">Run inspector</button>
+              <button role="tab" id="tab-mapping" aria-controls="panel-mapping" aria-selected="false" tabindex="-1">Map Fields</button>
+              <button role="tab" id="tab-sql" aria-controls="panel-sql" aria-selected="false" tabindex="-1">SQL editor</button>
               <button role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1">Workflow Chat</button>
               <button role="tab" id="tab-ai" aria-controls="panel-ai" aria-selected="false" tabindex="-1">AI agents</button>
               <button role="tab" id="tab-tables" aria-controls="panel-tables" aria-selected="false" tabindex="-1">Tables</button>
@@ -165,6 +167,32 @@
               <figure class="tour-figure">
                 <a class="screenshot framed-screenshot" href="./assets/run-inspector.webp" data-lightbox>
                   <img src="./assets/run-inspector.webp" width="1800" height="1560" alt="A successful order-routing run with receipt output alongside the canvas and the Trace timeline below it" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-mapping" role="tabpanel" aria-labelledby="tab-mapping">
+              <div>
+                <h3>Map records field by field</h3>
+                <p>Open Map Fields in full screen to connect source fields to target columns. Drag a field across, or write an expression to trim, lowercase or combine values. Auto-map matches fields by name, AI can suggest the rest, and a preview shows the mapped record before you apply it.</p>
+                <a class="more" href="./features/data-and-files.html#map-fields">Data and files</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/map-fields.webp" data-lightbox>
+                  <img src="./assets/map-fields.webp" width="1765" height="973" alt="Full-screen Map Fields editor mapping a nested sign-up payload to crm.customers columns, with expression rules and a preview of the mapped record" loading="lazy" decoding="async">
+                </a>
+              </figure>
+            </div>
+
+            <div class="tour-panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">
+              <div>
+                <h3>Write SQL next to your schema</h3>
+                <p>The full-screen SQL editor for PostgreSQL, MySQL and MariaDB opens beside a browser of the connected database. Expand schemas, tables and columns, drag a quoted name into the statement, and execute the unsaved query with a test input to page through real results. Values are passed as bound parameters.</p>
+                <a class="more" href="./features/data-and-files.html#sql-editor">Data and files</a>
+              </div>
+              <figure class="tour-figure">
+                <a class="screenshot framed-screenshot" href="./assets/sql-editor.webp" data-lightbox>
+                  <img src="./assets/sql-editor.webp" width="1765" height="973" alt="Full-screen PostgreSQL editor with the schema browser showing the crm and sales schemas, a query joining orders and customers, and five result rows" loading="lazy" decoding="async">
                 </a>
               </figure>
             </div>

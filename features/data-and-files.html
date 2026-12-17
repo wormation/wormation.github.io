@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Merge data, compute grouped metrics, and move run-scoped files between Wormation steps, Google Drive, S3, or Git.">
+    <meta name="description" content="Map records in a full-screen editor, write SQL beside a schema browser, merge data, compute grouped metrics, and move run-scoped files between Wormation steps, Google Drive, S3, or Git.">
     <link rel="canonical" href="https://wormation.com/features/data-and-files.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -57,6 +57,47 @@
           <figcaption class="screenshot-caption">
             <span>Match records by order ID, generate a CSV, and save it in the run workspace.</span>
             <a href="../assets/data-and-files.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <div class="feature-detail-grid feature-detail-more">
+          <section id="map-fields" aria-labelledby="map-title">
+            <h2 id="map-title">Map records in full screen</h2>
+            <p>Open <strong>Map Fields</strong> in a full-screen editor with sources on the left, rules in the middle and target fields on the right. Drag a source onto a target, or write an expression that trims, lowercases or combines values. Targets can come from example JSON, a named schema or the columns of a database table.</p>
+            <p>Auto-map matches fields by name without leaving your installation, and the Flow assistant can suggest the remaining rules. Preview a sample record before you apply the mapping.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="map-example-title">
+            <h2 id="map-example-title">Clean up a sign-up</h2>
+            <p>A sign-up arrives with a padded, mixed-case email, a lowercase country and a newsletter answer of “yes”. One mapping turns it into the columns of <code>crm.customers</code>: a normalized email, country code <code>DE</code> and <code>marketing_opt_in: true</code>.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/map-fields.webp" aria-label="Open full-size screenshot of the Map Fields editor">
+            <img src="../assets/map-fields.webp" width="1765" height="973" alt="Full-screen Map Fields editor mapping a nested sign-up payload to crm.customers columns, with expression rules and a preview of the mapped record" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Expression rules clean each value, and the preview shows the record that will be written.</span>
+            <a href="../assets/map-fields.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <div class="feature-detail-grid feature-detail-more">
+          <section id="sql-editor" aria-labelledby="sql-title">
+            <h2 id="sql-title">Write SQL next to your schema</h2>
+            <p>The PostgreSQL, MySQL and MariaDB nodes open a full-screen SQL editor with highlighting and name completion. On desktop, the schema browser opens at the working schema, remembers which branches you expanded and lets you refresh metadata or drag quoted names into the statement.</p>
+            <p>Execute the unsaved statement with one JSON test input and page through the results in a resizable pane. Values from the item are passed as bound parameters such as <code>$1</code>, and each test run is recorded in run history.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes/integrations/postgres.html">Read the PostgreSQL node reference</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="sql-example-title">
+            <h2 id="sql-example-title">Look up a customer’s orders</h2>
+            <p>After mapping the sign-up, a PostgreSQL node with a read-only credential joins <code>sales.orders</code> and <code>crm.customers</code> on the normalized email and returns the five latest orders for the next step.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/sql-editor.webp" aria-label="Open full-size screenshot of the SQL editor">
+            <img src="../assets/sql-editor.webp" width="1765" height="973" alt="Full-screen PostgreSQL editor with the schema browser showing the crm and sales schemas, a query joining orders and customers, and five result rows" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>The schema browser lists schemas, tables and columns of the connected database beside the query and its results.</span>
+            <a href="../assets/sql-editor.webp">View full size</a>
           </figcaption>
         </figure>
         <nav class="feature-related" aria-label="Related features">
