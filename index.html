@@ -500,9 +500,10 @@
         <div class="wrap quickstart">
           <div>
             <h2 id="qs-title">Running in three steps.</h2>
-            <p class="lede">Download the Compose file pinned to the latest release, set a database password and the first administrator, and start the stack.</p>
+            <p class="lede">On a fresh installation, you can create your account on the login page. The first person to complete setup becomes the system administrator. Keep Wormation private until you’ve signed in.</p>
             <div class="actions">
               <a class="button button-primary" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html">Read the install guide</a>
+              <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html#_one_time_browser_setup">One-time browser setup</a>
               <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/deployment.html">Deploy with Helm</a>
             </div>
           </div>
@@ -518,20 +519,30 @@
               </div>
             </li>
             <li>
-              <p class="step-title">Set the required values in <code>.env</code></p>
+              <p class="step-title">Configure .env</p>
+              <p>Set a database password and enable browser setup. Leave both administrator credentials blank.</p>
               <div class="code-panel">
-                <div class="code-bar"><span>.env</span></div>
 <pre><code><span class="tok-key">POSTGRES_PASSWORD</span>=<span class="tok-com"># openssl rand -hex 32</span>
-<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_EMAIL</span>=<span class="tok-str">admin@example.com</span>
-<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_PASSWORD</span>=<span class="tok-com"># clear after first login</span></code></pre>
+<span class="tok-key">WORMATION_ALLOW_FIRST_ADMIN_SETUP</span>=<span class="tok-str">true</span></code></pre>
               </div>
+              <details>
+                <summary>Production default: set credentials in .env</summary>
+                <p>Set the database password, leave browser setup disabled and provide these credentials. Clear them after your first sign-in.</p>
+                <div class="code-panel">
+<pre><code><span class="tok-key">WORMATION_ALLOW_FIRST_ADMIN_SETUP</span>=<span class="tok-str">false</span>
+<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_EMAIL</span>=<span class="tok-str">admin@example.com</span>
+<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_PASSWORD</span>=<span class="tok-com"># choose a strong password</span></code></pre>
+                </div>
+              </details>
             </li>
             <li>
-              <p class="step-title">Start the stack</p>
+              <p class="step-title">Start the stack and sign in</p>
               <div class="code-panel">
                 <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-3" hidden>Copy</button></div>
 <pre id="qs-3"><code><span class="tok-prompt">$ </span>docker compose --env-file .env -f compose.production.yml up -d --wait</code></pre>
               </div>
+              <p>Open <code>http://127.0.0.1:8000</code>. For browser setup, use your email address as your username, choose and confirm a password, then select <strong>Create administrator</strong> and sign in.</p>
+              <p>Set <code>WORMATION_ALLOW_FIRST_ADMIN_SETUP</code> back to <code>false</code> in <code>.env</code> and rerun the command above before allowing public access.</p>
             </li>
           </ol>
         </div>
