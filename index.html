@@ -263,21 +263,21 @@
           <div class="plugin-demo">
             <div class="code-panel">
               <div class="code-bar">
-                <span>plugin-github/manifest.toml</span>
+                <span>plugin-github/manifest.toml (shortened)</span>
                 <span>TOML</span>
               </div>
-<pre><code><span class="code-group" data-link="hosts" tabindex="0"><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"github"</span></span><span class="code-line"><span class="tok-key">version</span> = <span class="tok-str">"1.0.0"</span></span><span class="code-line"><span class="tok-key">kinds</span> = [<span class="tok-str">"github.repository"</span>, <span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">hosts</span> = [<span class="tok-str">"api.github.com"</span>]</span></span><span class="code-line"><span class="tok-key">protocol</span> = <span class="tok-str">"0.3.0"</span></span><span class="code-line"> </span><span class="code-group" data-link="exec" tabindex="0"><span class="code-line">[<span class="tok-key">execution</span>.<span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">automatic_retry</span> = <span class="tok-num">false</span></span><span class="code-line"><span class="tok-key">requires</span> = [<span class="tok-str">"expressions"</span>, <span class="tok-str">"batch"</span>, <span class="tok-str">"http"</span>]</span></span><span class="code-line"> </span><span class="code-group" data-link="creds" tabindex="0"><span class="code-line">[[<span class="tok-key">credential_types</span>]]</span><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"token"</span></span><span class="code-line"><span class="tok-key">label</span> = <span class="tok-str">"GitHub access token"</span></span><span class="code-line"><span class="tok-key">origin</span> = <span class="tok-str">"https://api.github.com"</span></span><span class="code-line"><span class="tok-key">fields</span> = [{ <span class="tok-key">name</span> = <span class="tok-str">"token"</span>, <span class="tok-sec">secret = true</span> }]</span><span class="code-line"><span class="tok-key">auth</span> = { <span class="tok-key">kind</span> = <span class="tok-str">"bearer"</span>, <span class="tok-key">token</span> = <span class="tok-str">"token"</span> }</span></span><span class="code-line"> </span><span class="code-group" data-link="sig" tabindex="0"><span class="code-line"><span class="tok-com"># plugin pack --signing-key release.seed</span></span><span class="code-line"><span class="tok-key">signature</span> = <span class="tok-str">"9f2c…e41a"</span>  <span class="tok-com"># Ed25519</span></span></span></code></pre>
+<pre><code><span class="code-group" data-link="hosts" tabindex="0"><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"github"</span></span><span class="code-line"><span class="tok-key">version</span> = <span class="tok-str">"3.1.0"</span></span><span class="code-line"><span class="tok-key">kinds</span> = [<span class="tok-str">"github.repository"</span>, <span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">hosts</span> = [<span class="tok-str">"api.github.com"</span>]</span><span class="code-line"><span class="tok-key">hosts_from_credentials</span> = <span class="tok-num">true</span></span></span><span class="code-line"><span class="tok-key">protocol</span> = <span class="tok-str">"0.3.0"</span></span><span class="code-line"> </span><span class="code-group" data-link="exec" tabindex="0"><span class="code-line">[<span class="tok-key">execution</span>.<span class="tok-str">"github.api"</span>]</span><span class="code-line"><span class="tok-key">automatic_retry</span> = <span class="tok-num">false</span></span><span class="code-line"><span class="tok-key">requires</span> = [<span class="tok-str">"expressions"</span>, <span class="tok-str">"batch"</span>, <span class="tok-str">"http"</span>, <span class="tok-com">…</span>]</span></span><span class="code-line"> </span><span class="code-group" data-link="creds" tabindex="0"><span class="code-line">[[<span class="tok-key">credential_types</span>]]</span><span class="code-line"><span class="tok-key">id</span> = <span class="tok-str">"token"</span></span><span class="code-line"><span class="tok-key">label</span> = <span class="tok-str">"GitHub access token"</span></span><span class="code-line"><span class="tok-key">origin</span> = <span class="tok-str">"https://api.github.com"</span></span><span class="code-line"><span class="tok-key">fields</span> = [{ <span class="tok-key">name</span> = <span class="tok-str">"token"</span>, <span class="tok-sec">secret = true</span> }]</span><span class="code-line"><span class="tok-key">auth</span> = { <span class="tok-key">kind</span> = <span class="tok-str">"bearer"</span>, <span class="tok-key">token</span> = <span class="tok-str">"token"</span> }</span><span class="code-line"><span class="tok-com"># … GitHub Enterprise Server and Cloud</span></span></span><span class="code-line"> </span><span class="code-group" data-link="sig" tabindex="0"><span class="code-line"><span class="tok-com"># plugin pack --signing-key release.seed</span></span><span class="code-line"><span class="tok-key">signature</span> = <span class="tok-str">"9f2c…e41a"</span>  <span class="tok-com"># Ed25519</span></span></span></code></pre>
             </div>
 
             <div class="review-card" aria-label="Example permission review for the GitHub plugin">
               <div class="review-head">
                 <strong>Review permissions</strong>
-                <span>github 1.0.0 from github.com/wormation</span>
+                <span>github 3.1.0 from github.com/wormation</span>
               </div>
               <ul class="review-list">
                 <li data-link="hosts">
                   <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <div><b>Network destinations</b><small>May call <code>api.github.com</code> over HTTPS. Private addresses stay blocked.</small></div>
+                  <div><b>Network destinations</b><small>May call <code>api.github.com</code> and the address in an enterprise credential over HTTPS. Private addresses stay blocked.</small></div>
                 </li>
                 <li data-link="creds">
                   <svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.5 2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -301,7 +301,7 @@
           <p class="demo-hint">Point at a block in the manifest to see what an administrator approves for it.</p>
 
           <ol class="lifecycle">
-            <li><h3>Find</h3><p>Search GitHub, Codeberg, Forgejo, GitLab, or a private Git source.</p></li>
+            <li><h3>Find</h3><p>List the plugins on GitHub, Codeberg, Forgejo, GitLab, or a private Git source.</p></li>
             <li><h3>Preview</h3><p>Check the exact release: source, signature, hashes, hosts, and credentials.</p></li>
             <li><h3>Approve</h3><p>Grant hosts, credential types, and file transfers per installed node.</p></li>
             <li><h3>Pin</h3><p>Published flows keep their plugin version until you publish a change.</p></li>
@@ -312,7 +312,7 @@
             <div>
               <h3>Available in the Marketplace</h3>
               <ul class="package-list">
-                <li>GitHub</li><li>GitLab</li><li>Forgejo</li><li>Slack</li><li>Discord</li><li>Telegram</li><li>Notion</li><li>Airtable</li><li>NocoDB</li><li>Todoist</li><li>WordPress</li><li>Home Assistant</li><li>Capacities</li><li>Postiz</li><li>Gmail</li><li>Google Sheets</li><li>Google Drive</li><li>Google Calendar</li><li>YouTube</li>
+                <li>Adobe Commerce</li><li>Airtable</li><li>Bluesky</li><li>Capacities</li><li>Discord</li><li>Forgejo</li><li>GitHub</li><li>GitLab</li><li>Gmail</li><li>Google Calendar</li><li>Google Drive</li><li>Google Sheets</li><li>Home Assistant</li><li>Jira</li><li>Mastodon</li><li>Nextcloud</li><li>NocoDB</li><li>Notion</li><li>Paperless-ngx</li><li>Postiz</li><li>Slack</li><li>Strava</li><li>Telegram</li><li>Todoist</li><li>WordPress</li><li>YouTube</li>
               </ul>
             </div>
             <div class="actions">

@@ -42,8 +42,8 @@
             <h2 id="why-title">Why integrations are plugins</h2>
             <p>The server and workers contain what every flow needs: the execution engine, triggers, the generic <strong>HTTP Request</strong> and <strong>GraphQL</strong> nodes, data and flow control, AI nodes, credential storage, and approvals. Service-specific code is installed only in the tenants that use it, so there is less code to review, patch, and secure.</p>
             <p>External APIs change often. Each plugin has its own version, so a maintainer can publish a fix for a changed endpoint and an administrator can install it without redeploying servers or workers. You can also upgrade Wormation without waiting for every integration.</p>
-            <p>Marketplace packages now cover GitHub, GitLab, Forgejo, Slack, Discord, Telegram, Notion, Airtable, NocoDB, Todoist, WordPress, Home Assistant, Capacities, Postiz, Gmail, Google Sheets, Google Drive, Google Calendar, and YouTube. Existing native nodes keep running.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/marketplace/index.html">Read the Marketplace overview</a> or <a href="https://docs.wormation.com/wormation/latest/marketplace/plugins.html">install and manage plugins</a></p>
+            <p>Marketplace packages cover Adobe Commerce, Airtable, Bluesky, Capacities, Discord, Forgejo, GitHub, GitLab, Gmail, Google Calendar, Google Drive, Google Sheets, Home Assistant, Jira, Mastodon, Nextcloud, NocoDB, Notion, Paperless-ngx, Postiz, Slack, Strava, Telegram, Todoist, WordPress, and YouTube.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/marketplace/index.html">Read the Marketplace overview</a> or <a href="https://docs.wormation.com/wormation/latest/marketplace/plugins.html">install and manage plugins</a>.</p>
             <p><a href="https://github.com/topics/wormation-plugin">Browse plugins tagged <code>wormation-plugin</code> on GitHub</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
@@ -55,7 +55,7 @@
         <div class="feature-detail-grid feature-detail-more">
           <section aria-labelledby="find-title">
             <h2 id="find-title">Find and preview releases</h2>
-            <p>Search GitHub, the default source, or register Forgejo instances such as Codeberg, GitLab instances, and private HTTPS Git sources. Results show the source forge and mark official Wormation repositories. Before installing, preview the exact package, compare its permissions with other versions, and install versions side by side.</p>
+            <p>Choose a source to list its available plugins: public GitHub by default, or a registered Forgejo instance such as Codeberg, a GitLab instance, or a private HTTPS Git source. Filter the list, or search for more. Official Wormation repositories are marked. Before installing, preview the exact package, compare its permissions with other versions, and install versions side by side.</p>
             <p>When a GitHub search is rate-limited, the Marketplace shows the remaining quota and when to retry, and labels cached results.</p>
           </section>
           <section aria-labelledby="control-title">
@@ -65,8 +65,10 @@
           </section>
         </div>
         <section class="feature-steps" aria-labelledby="replace-title">
-          <h2 id="replace-title">Move existing flows at your own pace</h2>
-          <p>New flows use Marketplace packages. Saved flows keep their native nodes and published versions stay pinned. In the editor or over MCP, preview a replacement for a draft node. The preview keeps the saved credential where possible and asks you to choose an account explicitly where needed.</p>
+          <h2 id="replace-title">Replace native integrations before you upgrade</h2>
+          <p>Older releases included native nodes for services such as GitHub, Slack, and Google Sheets. Wormation 0.60.0 removed 21 of these actions. Workflows that still contain one can’t run, resume, or retry until you replace it.</p>
+          <p>Open <strong>Plugins → Native integrations</strong> to find affected workflows. Install the matching plugin, review its permissions and credentials, then replace the action in a draft, test it, and publish. The replacement preview keeps the saved credential where possible and asks you to choose an account where needed.</p>
+          <p><a href="https://docs.wormation.com/wormation/latest/marketplace/plugins.html#native-integration-retirement">Read the upgrade steps</a>.</p>
         </section>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>

@@ -41,13 +41,13 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">Pause, inspect, and retest</h2>
             <p>Set a breakpoint before a node in an interactive run. Check its input while the run is paused, then continue or cancel. Automatic runs ignore editor breakpoints.</p>
-            <p>Load retained input from a past execution and select <strong>Test this node</strong> to run just that step with the current draft settings. Open <strong>Trace</strong> to see when steps ran and where time went.</p>
-            <p>Pin sample data on a node’s ports, load input previews without running upstream steps, and test the selected node in isolation. Run an unsaved SQL statement or a GraphQL query with paged results in the full-screen editor without running the rest of the flow.</p>
+            <p>Open a node to see its data from pins, tests, or a recent execution. Change its settings and select <strong>Test this node</strong> to run just that step. Results stay available as you move between nodes, and <strong>Outdated</strong> marks data that no longer matches the draft. Open <strong>Trace</strong> to see when steps ran and where time went.</p>
+            <p>From a past execution, choose <strong>Copy to canvas</strong> to bring its input, output, and errors into the draft with the original event pinned. Use <strong>Run from here</strong> to continue from one step, and <strong>Pin output</strong> to keep a node’s result while you change the steps after it. Run an unsaved SQL statement or a GraphQL query with paged results in the full-screen editor without running the rest of the flow.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/development/editor-tools.html">Explore the editor’s debugging tools</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Retest a receipt</h2>
-            <p>If a receipt is missing a field, open the past execution and inspect what reached <strong>Build receipt</strong>. Fix the mapping in the draft and retest that step with the same retained input, without rerunning fulfillment.</p>
+            <p>If a receipt is missing a field, open the past execution and copy it to the canvas. Fix the mapping in <strong>Build receipt</strong> and test that step with the same input, without rerunning fulfillment.</p>
           </section>
         </div>
         <figure class="feature-screenshot">
