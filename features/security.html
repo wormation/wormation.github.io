@@ -46,14 +46,15 @@
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Reach one internal service</h2>
-            <p>Installed plugins can reach public destinations only. To let a plugin call an internal HTTPS service, an installation administrator adds that single address or subnet under <strong>Network access</strong> for the tenant. Disabling the rule withdraws access for later invocations. Workers can also block HTTP Request nodes from private and cloud metadata addresses.</p>
+            <p>Installed plugins can reach public destinations only. To let a plugin call an internal HTTPS service, an installation administrator adds that single address or subnet under <strong>Network access</strong> for the tenant. Disabling the rule withdraws access for later invocations. Workers can also block HTTP Request nodes from private and cloud metadata addresses, and the page warns you if an online worker allows them.</p>
           </section>
         </div>
         <div class="feature-detail-grid feature-detail-more">
           <section aria-labelledby="access-title">
             <h2 id="access-title">Sign-in and audit</h2>
             <p>Configure, test, and activate OpenID Connect, and let tenant owners require single sign-on. Sessions use HTTP-only cookies with CSRF protection, and login attempts are rate-limited.</p>
-            <p>The tenant audit log records the access channel of each event, along with failed password and single sign-on attempts. The MCP authorization page lists the tenant, redirect URL, and each requested permission in plain language.</p>
+            <p>The tenant audit log records the access channel of each event, along with failed password and single sign-on attempts.</p>
+            <p>Before an MCP client gets access, the authorization page shows the tenant, redirect URL, and each tool it may use. Restrict or revoke the connection at any time under <strong>Account → MCP connections</strong>.</p>
           </section>
           <section aria-labelledby="data-title">
             <h2 id="data-title">Secrets and recovery</h2>

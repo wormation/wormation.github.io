@@ -43,7 +43,8 @@
             <p>Use <strong>Merge</strong> to combine records from up to four branches by position or by matching fields. Matching fields are useful when two datasets use different names for the same identifier.</p>
             <p>Use <strong>Compute Metrics</strong> to count items or summarize numeric fields by group. Read and write JSON and CSV, convert binary files to and from Base64, or parse iCalendar events from text and .ics files while preserving local times and recurrence rules.</p>
             <p><strong>Workspace Files</strong> lets steps write, find, and read named files in a workspace that follows the run between workers. List objects in S3 Storage, upload a run file with the Google Drive plugin, or use <strong>Workflow Git</strong> to clone, pull, commit, and push files through a configured HTTPS repository.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/nodes.html">Browse data and file nodes</a> or <a href="https://docs.wormation.com/wormation/latest/integrations.html">explore storage integrations</a>.</p>
+            <p>Use <strong>Remove Duplicates</strong> to skip items you’ve already processed, within one run or across runs, or to pass an item on only when its value changes.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes/nodes.html">Browse data and file nodes</a> or <a href="https://docs.wormation.com/wormation/latest/nodes/integrations.html">explore storage integrations</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Build an order export</h2>
@@ -72,17 +73,17 @@
         </div>
         <figure class="feature-screenshot">
           <a class="screenshot framed-screenshot" href="../assets/map-fields.webp" aria-label="Open full-size screenshot of the Map Fields editor">
-            <img src="../assets/map-fields.webp" width="1765" height="973" alt="Full-screen Map Fields editor mapping a nested sign-up payload to crm.customers columns, with expression rules and a preview of the mapped record" loading="lazy" decoding="async">
+            <img src="../assets/map-fields.webp" width="1765" height="938" alt="Full-screen Map Fields editor trimming and lowercasing a customer email in two transform steps, with a preview of the mapped record" loading="lazy" decoding="async">
           </a>
           <figcaption class="screenshot-caption">
-            <span>Expression rules clean each value, and the preview shows the record that will be written.</span>
+            <span>Transform steps clean each value, and the preview shows the record that will be written.</span>
             <a href="../assets/map-fields.webp">View full size</a>
           </figcaption>
         </figure>
         <div class="feature-detail-grid feature-detail-more">
           <section id="sql-editor" aria-labelledby="sql-title">
             <h2 id="sql-title">Write SQL next to your schema</h2>
-            <p>The PostgreSQL, MySQL and MariaDB nodes open a full-screen SQL editor with highlighting and name completion. On desktop, the schema browser opens at the working schema, remembers which branches you expanded and lets you refresh metadata or drag quoted names into the statement.</p>
+            <p>The PostgreSQL, MySQL, MariaDB and Microsoft SQL Server nodes open a full-screen SQL editor with highlighting and name completion. On desktop, the schema browser opens at the working schema, remembers which branches you expanded and lets you refresh metadata or drag quoted names into the statement.</p>
             <p>Execute the unsaved statement with one JSON test input and page through the results in a resizable pane. Values from the item are passed as bound parameters such as <code>$1</code>, and each test run is recorded in run history.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/nodes/integrations/postgres.html">Read the PostgreSQL node reference</a>.</p>
           </section>
@@ -100,6 +101,17 @@
             <a href="../assets/sql-editor.webp">View full size</a>
           </figcaption>
         </figure>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="code-title">
+            <h2 id="code-title">Write JavaScript when you need it</h2>
+            <p>The <strong>Code</strong> node suggests fields from your input, marks problems as you type, and takes you to the line that failed. If the Flow assistant is enabled, ask it to write, explain, or fix the script, then review the suggestion before you use it.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes/code.html">Read the Code node reference</a>.</p>
+          </section>
+          <section aria-labelledby="expressions-title">
+            <h2 id="expressions-title">Use expressions for small steps</h2>
+            <p>Format dates in the workflow’s time zone, hash values, or create random tokens and time-ordered IDs without adding a script. The editor completes functions and date formats and previews the result.</p>
+          </section>
+        </div>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./internal-tables.html">Internal Tables</a>

@@ -41,9 +41,10 @@
           <section aria-labelledby="how-title">
             <h2 id="how-title">Edit in a grid, use in a flow</h2>
             <p>Organize <strong>Tables</strong> in nested folders, set table icons, or find a table in the searchable flat list. Choose a column type for text, exact decimals, percentages, durations, dates, ratings, and colors, for URLs, email addresses, and phone numbers, for choices and tags, or for links to rows in another table.</p>
-            <p>Edit cells directly, combine conditions with nested AND and OR filters, and save filters as named views your team can bookmark.</p>
-            <p>Add an <strong>Internal Table</strong> node to look up, create, update, or delete rows. Tables belong to a tenant and are shared across its environments.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/internal-tables.html">Explore Internal Tables</a>.</p>
+            <p>Edit cells directly or work through records in a form, with <strong>Save and new</strong> for the next entry. Combine conditions with nested AND and OR filters, sort by up to three columns, and save both as named views your team can bookmark.</p>
+            <p>Add an <strong>Internal Table</strong> node to look up, insert, update, or delete rows. <strong>Upsert row</strong> updates a match or inserts a new record, and <strong>Row Exists</strong> branches on whether one is there. Tables belong to a tenant and are shared across its environments.</p>
+            <p>Import up to 10,000 rows from a CSV file after previewing the typed values. If one row is invalid, nothing is imported. Add a unique index to keep IDs or email addresses from appearing twice.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/development/internal-tables.html">Explore Internal Tables</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Track customer requests</h2>
@@ -52,10 +53,10 @@
         </div>
         <figure class="feature-screenshot">
           <a class="screenshot framed-screenshot" href="../assets/internal-tables.webp" aria-label="Open full-size Internal Tables screenshot">
-            <img src="../assets/internal-tables.webp" width="1800" height="780" alt="Customer requests table with status, owner, order number, and follow-up columns in a saved view" loading="lazy" decoding="async">
+            <img src="../assets/internal-tables.webp" width="1800" height="780" alt="Customer requests table with status, email, topics, refund, and follow-up columns, filtered and sorted in a saved view" loading="lazy" decoding="async">
           </a>
           <figcaption class="screenshot-caption">
-            <span>The Needs follow-up view shows open requests and who owns them.</span>
+            <span>The Needs follow-up view lists open requests by status, highest refund first.</span>
             <a href="../assets/internal-tables.webp">View full size</a>
           </figcaption>
         </figure>

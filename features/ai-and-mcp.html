@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#081f33">
-    <meta name="description" content="Give Wormation AI agents versioned skills and approved MCP tools, validate structured results, and publish workflows as tools for MCP clients.">
+    <meta name="description" content="Give Wormation AI agents versioned skills and approved MCP tools, preview them safely, route items with decision models, and track token usage.">
     <link rel="canonical" href="https://wormation.com/features/ai-and-mcp.html">
     <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
     <link rel="stylesheet" href="../styles.css">
@@ -33,7 +33,7 @@
       <header class="hero feature-hero">
         <div class="wrap">
           <h1>Give AI agents skills and MCP tools</h1>
-          <p>Build agents into your workflows, choose the instructions and tools each agent can use, and connect external clients through the Model Context Protocol (MCP).</p>
+          <p>Build agents into your workflows, choose the instructions and tools each agent can use, and try them out before you publish.</p>
         </div>
       </header>
       <div class="wrap feature-body">
@@ -43,8 +43,8 @@
             <p>Write and publish reusable instructions under <strong>AI → Skills</strong> and attach a specific revision to an <strong>AI Agent</strong>. Add connections under <strong>AI → MCP servers</strong>, review the inputs of their tools, and choose which ones the agent may call. The agent loads skill instructions as needed, and the execution trace shows tool calls and which skill revision it loaded.</p>
             <p>Validate an agent’s final result against a JSON schema. Use <strong>Screen Text</strong> to redact or block selected fields before a model call, or <strong>Call External Agent</strong> to send typed inputs to a configured agent endpoint and validate the result. AI nodes can connect directly to providers including Gemini, DeepSeek, and Mistral.</p>
             <p>Tenant administrators can enable the <strong>Flow assistant</strong> and choose its default model in Admin settings. In the editor, the assistant can suggest expressions, propose draft changes for review, and explain recorded executions.</p>
-            <p>Connect a coding agent to Wormation over OAuth and select the tools it may use. For unattended clients, create a scoped API token. To expose an individual workflow, publish it as an MCP tool with its own input contract, result port, and endpoint token.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/ai-nodes.html">Explore AI nodes and skills</a> or <a href="https://docs.wormation.com/wormation/latest/team-access.html#_publish_workflows_as_mcp_tools">publish a workflow as a tool</a>.</p>
+            <p>To use one tool without a model, add <strong>MCP Tool Call</strong>: it runs the chosen tool for each item and returns structured results. To expose a workflow to other clients, publish it as an MCP tool with its own input contract, result port, and endpoint token. To let a coding agent work with Wormation itself, <a href="./coding-agents.html">connect it over OAuth</a>.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/ai/ai-nodes.html">Explore AI nodes and skills</a> or <a href="https://docs.wormation.com/wormation/latest/setup/team-access.html#_publish_workflows_as_mcp_tools">publish a workflow as a tool</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Look up an order</h2>
@@ -53,15 +53,38 @@
         </div>
         <figure class="feature-screenshot">
           <a class="screenshot framed-screenshot" href="../assets/ai-and-mcp.webp" aria-label="Open full-size AI Agent screenshot">
-            <img src="../assets/ai-and-mcp.webp" width="1800" height="1170" alt="AI Agent settings showing version 2 of the attached order-support skill and its required find_order tool alias" loading="lazy" decoding="async">
+            <img src="../assets/ai-and-mcp.webp" width="1800" height="1170" alt="Agent preview paused before the lookup_order tool call, with the attached order-support skill on the left and each step on the right" loading="lazy" decoding="async">
           </a>
           <figcaption class="screenshot-caption">
-            <span>The order-support skill uses an MCP tool to look up orders.</span>
+            <span>Preview pauses before each MCP tool call, so you can run it, send a sample reply, or stop.</span>
             <a href="../assets/ai-and-mcp.webp">View full size</a>
           </figcaption>
         </figure>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="preview-title">
+            <h2 id="preview-title">Try an agent before it goes live</h2>
+            <p>Open <strong>Preview</strong> in the AI Agent node and send it a message. For tools set to ask first, check the destination and arguments, then run the call, answer with a sample reply, or stop. <strong>Steps</strong> shows the skills it loaded, each tool call, and the structured result.</p>
+            <p>Organize skills in folders, compare revisions, and use <strong>Try draft</strong> to test a skill before publishing it. Preview conversations are private and separate from the workflow’s memory.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="decide-title">
+            <h2 id="decide-title">Route items with a decision</h2>
+            <p>Ask <strong>AI Yes/No</strong> a single question, such as whether a message is spam, and branch on the answer. <strong>AI Decide</strong> answers several yes/no, choice, and score questions about an item in one request. Send low-probability answers to an <strong>uncertain</strong> output for a person to check.</p>
+          </section>
+        </div>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="usage-title">
+            <h2 id="usage-title">Keep an eye on usage</h2>
+            <p><strong>AI → Usage</strong> shows input and output tokens per month and estimated costs for models with configured prices. Administrators can set a monthly token budget for the tenant. Once it’s used up, new model requests are blocked.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/ai/ai-nodes.html#_review_ai_usage">Read about AI usage and budgets</a>.</p>
+          </section>
+          <section aria-labelledby="move-title">
+            <h2 id="move-title">Move skills with your workflows</h2>
+            <p>Flow bundles and packages include the skill revisions their agents are pinned to. Review the instructions and resolve name conflicts before importing them.</p>
+          </section>
+        </div>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
+          <a href="./coding-agents.html">Connect coding agents</a>
           <a href="./workflow-chat.html">Workflow Chat</a>
           <a href="./workflow-debugging.html">Workflow debugging</a>
         </nav>

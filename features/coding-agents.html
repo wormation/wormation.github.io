@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081f33">
+    <meta name="description" content="Connect Claude Code, Codex, Cursor and other MCP clients to Wormation over OAuth. Choose the tools they may use to inspect runs and edit workflow drafts.">
+    <link rel="canonical" href="https://wormation.com/features/coding-agents.html">
+    <link rel="icon" type="image/svg+xml" href="../assets/wormation-favicon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Connect coding agents | Wormation</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../" aria-label="Wormation home">
+          <img src="../assets/wormation-logo.svg" alt="" width="220" height="48">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../#tour">Tour</a>
+          <a href="../#architecture">Architecture</a>
+          <a href="../#security">Security</a>
+          <a href="../#features">Features</a>
+          <a href="https://github.com/topics/wormation-plugin">Plugins</a>
+          <a href="https://docs.wormation.com/">Docs</a>
+          <a class="nav-cta" href="https://github.com/wormation/wormation">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <header class="hero feature-hero">
+        <div class="wrap">
+          <h1>Connect your coding agent</h1>
+          <p>Let the agent you already use inspect workflows, prepare drafts, and investigate failed runs through Wormation’s MCP server.</p>
+        </div>
+      </header>
+      <div class="wrap feature-body">
+        <div class="feature-detail-grid">
+          <section aria-labelledby="how-title">
+            <h2 id="how-title">Sign in and choose the tools</h2>
+            <p>Copy the server URL from <strong>Account → MCP connections</strong> and add it to your client. Your browser opens the Wormation sign-in, where you check the tenant and select the tools the agent may use. Start with <strong>Inspect flows</strong> for read access or <strong>Edit drafts</strong> to let it build.</p>
+            <p>Clients that support token renewal stay connected for up to 30 days. Restrict the tools or revoke the connection whenever you want. For clients that run unattended, create an API token with limited scopes.</p>
+            <p>Setup examples cover Claude Code, Claude Desktop, OpenAI Codex, OpenCode, Mistral Vibe, Cursor, VS Code with GitHub Copilot, and Google Antigravity.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/ai/ai-agents.html">Connect your agent</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="example-title">
+            <h2 id="example-title">Fix a failed import</h2>
+            <p>Ask your agent why last night’s stock import failed. With access to runs and drafts, it can find the failing step, read the error, and prepare a change to the draft. You review the change in the editor, test it, and publish.</p>
+          </section>
+        </div>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="know-title">
+            <h2 id="know-title">Work with your installation</h2>
+            <p>Agents can look up the nodes and plugins installed in your tenant, read authoring guides, and start from example workflows. They see the ports and settings each node offers, so they can validate a draft before you open it.</p>
+            <p>If someone has edited the draft in the meantime, an outdated change is rejected instead of overwriting their work.</p>
+          </section>
+          <section aria-labelledby="skills-title">
+            <h2 id="skills-title">Build plugins with agent skills</h2>
+            <p>Install the Wormation agent skills in a plugin project to give your agent instructions for writing nodes, designing their forms, and packaging releases.</p>
+            <p><a href="https://github.com/wormation/agent-skills">Get the agent skills</a> or <a href="./wasm-plugins.html">read about building plugins</a>.</p>
+          </section>
+        </div>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/coding-agents.webp" aria-label="Open full-size agent authorization screenshot">
+            <img src="../assets/coding-agents.webp" width="1300" height="1500" alt="Consent page for a coding agent, with requested permissions, Inspect flows and Edit drafts presets, and a list of tools to allow" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Choose a preset, then adjust the tools before you authorize the agent.</span>
+            <a href="../assets/coding-agents.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/mcp-connections.webp" aria-label="Open full-size MCP connections screenshot">
+            <img src="../assets/mcp-connections.webp" width="1800" height="975" alt="MCP connections page showing one authorized coding agent with its expiry date, scopes, tool list, and Revoke button" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Remove individual tools or revoke an agent at any time.</span>
+            <a href="../assets/mcp-connections.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <nav class="feature-related" aria-label="Related features">
+          <strong>Related features</strong>
+          <a href="./ai-and-mcp.html">AI agents and MCP tools</a>
+          <a href="./workflow-debugging.html">Workflow debugging</a>
+          <a href="./security.html">Security and access control</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>Wormation · MIT-licensed</span>
+        <a href="https://github.com/wormation/wormation/releases">Release notes</a>
+      </div>
+    </footer>
+  </body>
+</html>

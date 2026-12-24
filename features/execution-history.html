@@ -40,14 +40,15 @@
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
             <h2 id="how-title">Find the run and see what happened</h2>
-            <p>Filter <strong>Executions</strong> by workflow, status, trigger source, or time range. The summary shows totals, success rate, and elapsed duration for the matching runs. Open a row to inspect the workflow snapshot and any retained step data.</p>
+            <p>Filter <strong>Executions</strong> by workflow, status, trigger source, or time range. The summary shows totals, elapsed duration, and the failure rate compared with the preceding period. Open a row to inspect the workflow snapshot and any retained step data.</p>
+            <p>Open <strong>Statistics</strong> to see trends and find the days when failures increased.</p>
             <p>Configure retries for transient errors, route failed items to an error output, or start a separate error flow after a terminal failure. Retry an eligible run from the start or from the failed step.</p>
             <p>For triggered runs, choose whether to keep all step data, keep it on errors, or discard it after completion.</p>
-            <p><a href="https://docs.wormation.com/wormation/latest/execution-data.html">Read about execution history and retention</a> or <a href="https://docs.wormation.com/wormation/latest/error-handling.html">explore error handling and retries</a>.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/development/execution-data.html">Read about execution history and retention</a> or <a href="https://docs.wormation.com/wormation/latest/development/error-handling.html">explore error handling and retries</a>.</p>
           </section>
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Investigate a failed carrier check</h2>
-            <p>Filter to failed runs after a carrier outage. Open the affected execution to find the failing step and review its error before deciding whether to retry.</p>
+            <p>Filter to failed runs after a carrier outage. Open the affected execution to find the failing step and review its error. Retry the run, or use <strong>Copy to canvas</strong> to fix the workflow with the data that caused the failure.</p>
           </section>
         </div>
         <figure class="feature-screenshot">
@@ -57,6 +58,15 @@
           <figcaption class="screenshot-caption">
             <span>Find a failed run among recent executions and open it for investigation.</span>
             <a href="../assets/execution-history.webp">View full size</a>
+          </figcaption>
+        </figure>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/execution-statistics.webp" aria-label="Open full-size Execution statistics screenshot">
+            <img src="../assets/execution-statistics.webp" width="1800" height="1130" alt="Execution statistics with totals, a status breakdown, and hourly charts for runs, failure rate, and average elapsed time" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>Compare volume, failure rate, and elapsed time over the last day.</span>
+            <a href="../assets/execution-statistics.webp">View full size</a>
           </figcaption>
         </figure>
         <nav class="feature-related" aria-label="Related features">

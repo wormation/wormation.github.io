@@ -161,7 +161,7 @@
             <div class="tour-panel" id="panel-inspector" role="tabpanel" aria-labelledby="tab-inspector">
               <div>
                 <h3>See what each step did</h3>
-                <p>Follow the data through each branch and open the trace to see where time went. Pin sample data, test one node in isolation, pause at a breakpoint, or replay a past run.</p>
+                <p>Follow the data through each branch and open the trace to see where time went. Copy a past run to the canvas, pin its output, and test one node or continue from there.</p>
                 <a class="more" href="./features/workflow-debugging.html">Debugging tools</a>
               </div>
               <figure class="tour-figure">
@@ -179,7 +179,7 @@
               </div>
               <figure class="tour-figure">
                 <a class="screenshot framed-screenshot" href="./assets/map-fields.webp" data-lightbox>
-                  <img src="./assets/map-fields.webp" width="1765" height="973" alt="Full-screen Map Fields editor mapping a nested sign-up payload to crm.customers columns, with expression rules and a preview of the mapped record" loading="lazy" decoding="async">
+                  <img src="./assets/map-fields.webp" width="1765" height="938" alt="Full-screen Map Fields editor trimming and lowercasing a customer email in two transform steps, with a preview of the mapped record" loading="lazy" decoding="async">
                 </a>
               </figure>
             </div>
@@ -187,7 +187,7 @@
             <div class="tour-panel" id="panel-sql" role="tabpanel" aria-labelledby="tab-sql">
               <div>
                 <h3>Write SQL next to your schema</h3>
-                <p>The full-screen SQL editor for PostgreSQL, MySQL and MariaDB opens beside a browser of the connected database. Expand schemas, tables and columns, drag a quoted name into the statement, and execute the unsaved query with a test input to page through real results. Values are passed as bound parameters.</p>
+                <p>The full-screen SQL editor for PostgreSQL, MySQL, MariaDB and Microsoft SQL Server opens beside a browser of the connected database. Expand schemas, tables and columns, drag a quoted name into the statement, and execute the unsaved query with a test input to page through real results. Values are passed as bound parameters.</p>
                 <a class="more" href="./features/data-and-files.html#sql-editor">Data and files</a>
               </div>
               <figure class="tour-figure">
@@ -213,12 +213,12 @@
             <div class="tour-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
               <div>
                 <h3>Give agents skills and MCP tools</h3>
-                <p>Attach versioned instructions, choose exactly which MCP tools an agent may call, and validate its result against a JSON schema. Publish workflows as tools for external MCP clients.</p>
+                <p>Attach versioned instructions, choose which MCP tools an agent may call, and validate its result against a JSON schema. Preview the agent and approve or simulate each tool call before you publish.</p>
                 <a class="more" href="./features/ai-and-mcp.html">AI and MCP</a>
               </div>
               <figure class="tour-figure">
                 <a class="screenshot framed-screenshot" href="./assets/ai-and-mcp.webp" data-lightbox>
-                  <img src="./assets/ai-and-mcp.webp" width="1800" height="1170" alt="AI Agent settings showing version 2 of the attached order-support skill and its required find_order tool alias" loading="lazy" decoding="async">
+                  <img src="./assets/ai-and-mcp.webp" width="1800" height="1170" alt="Agent preview paused before the lookup_order tool call, with the attached order-support skill on the left and each step on the right" loading="lazy" decoding="async">
                 </a>
               </figure>
             </div>
@@ -226,12 +226,12 @@
             <div class="tour-panel" id="panel-tables" role="tabpanel" aria-labelledby="tab-tables">
               <div>
                 <h3>Keep shared data in Internal Tables</h3>
-                <p>Edit typed fields in a spreadsheet-style grid and save filters as shared views. Flows look up and update the same records, with revision checks.</p>
+                <p>Edit typed fields in a spreadsheet-style grid or a form, import CSV files, and save filters and sorting as shared views. Flows look up and update the same records, with revision checks.</p>
                 <a class="more" href="./features/internal-tables.html">Internal Tables</a>
               </div>
               <figure class="tour-figure">
                 <a class="screenshot framed-screenshot" href="./assets/internal-tables.webp" data-lightbox>
-                  <img src="./assets/internal-tables.webp" width="1800" height="780" alt="Customer requests table with status, owner, order number, and follow-up columns in a saved view" loading="lazy" decoding="async">
+                  <img src="./assets/internal-tables.webp" width="1800" height="780" alt="Customer requests table with status, email, topics, refund, and follow-up columns, filtered and sorted in a saved view" loading="lazy" decoding="async">
                 </a>
               </figure>
             </div>
@@ -257,7 +257,7 @@
         <div class="wrap">
           <div class="section-head">
             <h2 id="plugins-title">Integrations are plugins now.</h2>
-            <p>The base installation stays lean. GitHub, Slack, Notion, Google Sheets, and the rest ship as versioned WebAssembly packages that each tenant installs, reviews, and updates on its own schedule.</p>
+            <p>Databases, message queues, and protocols such as gRPC and SOAP are built in. GitHub, Slack, Notion, Google Sheets, and other services ship as versioned WebAssembly packages that each tenant installs, reviews, and updates on its own schedule.</p>
           </div>
 
           <div class="plugin-demo">
@@ -436,10 +436,10 @@
             <div class="feature-group">
               <h3>Build</h3>
               <ul>
-                <li><a href="./features/visual-workflow-builder.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9m4-6h2"/></svg><strong>Visual workflow builder</strong><span>Triggers, loops, schedules, live collaboration.</span></a></li>
-                <li><a href="./features/workflow-debugging.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="14" rx="5"/><path d="M9 6 7 3m8 3 2-3M7 10 3 8m4 6H3m5 3-4 3m13-10 4-2m-4 6h4m-5 3 4 3M7 11h10m-5 0v9"/></svg><strong>Step-by-step debugging</strong><span>Pinned data, isolated node tests, SQL and GraphQL runs.</span></a></li>
-                <li><a href="./features/internal-tables.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"/></svg><strong>Internal Tables</strong><span>Typed shared data with saved views.</span></a></li>
-                <li><a href="./features/data-and-files.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4l5 7m-9 7h4l5-7h9m-4-4 4 4-4 4"/></svg><strong>Data and files</strong><span>Merge branches, compute metrics, move files between workers.</span></a></li>
+                <li><a href="./features/visual-workflow-builder.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M9 6h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9m4-6h2"/></svg><strong>Visual workflow builder</strong><span>Triggers, loops, schedules, undo, live collaboration.</span></a></li>
+                <li><a href="./features/workflow-debugging.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="10" height="14" rx="5"/><path d="M9 6 7 3m8 3 2-3M7 10 3 8m4 6H3m5 3-4 3m13-10 4-2m-4 6h4m-5 3 4 3M7 11h10m-5 0v9"/></svg><strong>Step-by-step debugging</strong><span>Past runs on the canvas, pinned data, node tests.</span></a></li>
+                <li><a href="./features/internal-tables.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"/></svg><strong>Internal Tables</strong><span>Typed shared data with forms, CSV import, and views.</span></a></li>
+                <li><a href="./features/data-and-files.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4l5 7m-9 7h4l5-7h9m-4-4 4 4-4 4"/></svg><strong>Data and files</strong><span>Merge branches, map fields, write SQL and JavaScript.</span></a></li>
                 <li><a href="./features/workflow-packages.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg><strong>Packages and releases</strong><span>Publish related flows and call exact releases.</span></a></li>
               </ul>
             </div>
@@ -448,8 +448,9 @@
               <ul>
                 <li><a href="./features/plugin-marketplace.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2a2 2 0 1 0 4 0V4h6v6h-2a2 2 0 1 0 0 4h2v6h-6v-2a2 2 0 1 0-4 0v2H4Z"/></svg><strong>Plugin Marketplace</strong><span>Versioned integrations per tenant.</span></a></li>
                 <li><a href="./features/wasm-plugins.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4m8-8 5 4-5 4M14 4l-4 16"/></svg><strong>Build WebAssembly nodes</strong><span>Rust, JavaScript, or Python with local linking.</span></a></li>
-                <li><a href="./features/integrations.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10V4m6 6V4M7 10h10v3a5 5 0 0 1-5 5v3m0-3a5 5 0 0 1-5-5v-3Z"/></svg><strong>Integrations and approvals</strong><span>Apps, events, and human sign-off.</span></a></li>
-                <li><a href="./features/ai-and-mcp.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5"/></svg><strong>AI agents and MCP</strong><span>Skills, tool bindings, schema-checked results.</span></a></li>
+                <li><a href="./features/integrations.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10V4m6 6V4M7 10h10v3a5 5 0 0 1-5 5v3m0-3a5 5 0 0 1-5-5v-3Z"/></svg><strong>Integrations and approvals</strong><span>Apps, databases, queues, and human sign-off.</span></a></li>
+                <li><a href="./features/ai-and-mcp.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3 2.2 6.8L19 12l-6.8 2.2L10 21l-2.2-6.8L1 12l6.8-2.2L10 3Zm9 0v5m-2.5-2.5h5"/></svg><strong>AI agents and MCP</strong><span>Skills, previews, decisions, and token budgets.</span></a></li>
+                <li><a href="./features/coding-agents.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4M3 8h18"/></svg><strong>Connect coding agents</strong><span>Investigate runs and edit drafts over MCP.</span></a></li>
                 <li><a href="./features/workflow-chat.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3H9l-5 4v-7a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8ZM7 8h9m-9 4h6"/></svg><strong>Workflow Chat</strong><span>Conversations with published flows.</span></a></li>
               </ul>
             </div>
@@ -457,7 +458,7 @@
               <h3>Operate</h3>
               <ul>
                 <li><a href="./features/self-hosting.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01m4-9h6m-6 9h6"/></svg><strong>Self-hosting and scaling</strong><span>Compose, Helm, queue backends, tracing.</span></a></li>
-                <li><a href="./features/execution-history.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6 13h3l2-4 3 6 2-2h2"/></svg><strong>Execution history</strong><span>Filter, investigate, and retry runs.</span></a></li>
+                <li><a href="./features/execution-history.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M6 13h3l2-4 3 6 2-2h2"/></svg><strong>Execution history</strong><span>Failure trends, investigation, and retries.</span></a></li>
                 <li><a href="./features/environments-and-git.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10m12-8a7 7 0 0 1-7 7H6"/></svg><strong>Environments and Git</strong><span>Variables per stage, push and pull flows.</span></a></li>
                 <li><a href="./features/workflow-archive.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9m-9 4h4"/></svg><strong>Archive and export</strong><span>Restore flows with history, move bundles.</span></a></li>
                 <li><a href="./features/ssh-commands.html"><svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><strong>Approved SSH commands</strong><span>Pinned hosts, no automatic replays.</span></a></li>

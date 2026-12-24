@@ -40,7 +40,7 @@
         <div class="feature-detail-grid">
           <section aria-labelledby="how-title">
             <h2 id="how-title">Write, link, and publish</h2>
-            <p>Start from the Hello World templates for Rust, JavaScript, or Python and build a WebAssembly component with the Wormation plugin SDK. Describe fields, selects, dependent visibility, and validation in the manifest so the node gets a configuration form without rebuilding the Admin UI.</p>
+            <p>Start from the Hello World templates for Rust, JavaScript, or Python and build a WebAssembly component with the Wormation plugin SDK. Describe fields, searchable resources and operations, dependent visibility, and validation in the manifest so the node gets a configuration form without rebuilding the Admin UI.</p>
             <p>On a development server, link a local project directory for a tenant. Each rebuild refreshes the editor and later runs without uploading a package, and an invalid build leaves the last good build active. A linked project gets the access in its manifest without a review, so link only code you trust.</p>
             <p>Publish verified release assets with the Wormation plugin release action on GitHub. Administrators can then find the release in the <a href="./plugin-marketplace.html">Plugin Marketplace</a>.</p>
             <p><a href="https://docs.wormation.com/wormation/latest/tutorials/plugin-tutorial.html">Build a first plugin</a>, <a href="https://docs.wormation.com/wormation/latest/development/sdk.html">read the SDK guide</a>, or <a href="https://docs.wormation.com/wormation/latest/marketplace/publish.html">publish a release</a>.</p>
@@ -57,7 +57,8 @@
             <p><a href="https://docs.wormation.com/wormation/latest/development/plugin-auth.html">Add authentication to a plugin</a>.</p>
           </section>
           <section aria-labelledby="proto-title">
-            <h2 id="proto-title">Retries, batches, and file transfers</h2>
+            <h2 id="proto-title">Triggers, retries, and file transfers</h2>
+            <p>Define trigger nodes for services that send all events of an application to one callback URL, as Strava does. The operator configures the callback and links the accounts.</p>
             <p>Opt into per-node retry policies, execution time limits, field expressions, per-item outcomes, batched and paginated HTTP requests, and file transfers. Plugins can ship their own SVG icons, which the server checks against an allowlist. Existing packages keep working when the protocol evolves.</p>
             <p>OpenTelemetry spans cover every plugin attempt and HTTP request.</p>
           </section>
@@ -75,6 +76,7 @@
           <strong>Related features</strong>
           <a href="./plugin-marketplace.html">Plugin Marketplace</a>
           <a href="./visual-workflow-builder.html">Visual workflow builder</a>
+          <a href="./coding-agents.html">Connect coding agents</a>
           <a href="./security.html">Security and access control</a>
         </nav>
       </div>

@@ -33,7 +33,7 @@
       <header class="hero feature-hero">
         <div class="wrap">
           <h1>Connect apps and collect approvals</h1>
-          <p>Start workflows from events, move data between the apps you use, and give an assigned reviewer a say before the next step runs.</p>
+          <p>Start workflows from events, connect the apps and systems you use, and give an assigned reviewer a say before the next step runs.</p>
         </div>
       </header>
       <div class="wrap feature-body">
@@ -54,10 +54,10 @@
         </div>
         <figure class="feature-screenshot">
           <a class="screenshot framed-screenshot" href="../assets/integrations.webp" aria-label="Open full-size integrations screenshot">
-            <img src="../assets/integrations.webp" width="1800" height="975" alt="Workflow connecting Discord and Postiz, with a branch for approved posts and another for rejected posts" loading="lazy" decoding="async">
+            <img src="../assets/integrations.webp" width="1800" height="975" alt="Workflow that posts a draft to Discord, waits for approval, and schedules it with Postiz or leaves it as a draft" loading="lazy" decoding="async">
           </a>
           <figcaption class="screenshot-caption">
-            <span>Discord collects the review, and only approved posts reach Postiz.</span>
+            <span>The draft goes to Discord, and only approved posts reach Postiz.</span>
             <a href="../assets/integrations.webp">View full size</a>
           </figcaption>
         </figure>
@@ -70,6 +70,18 @@
             <a href="../assets/approvals.webp">View full size</a>
           </figcaption>
         </figure>
+        <div class="feature-detail-grid feature-detail-more">
+          <section aria-labelledby="protocols-title">
+            <h2 id="protocols-title">Connect systems and protocols without a plugin</h2>
+            <p>Generic protocols and databases are built in. Query PostgreSQL, MySQL, MariaDB, and <strong>Microsoft SQL Server</strong>, publish to or consume from <strong>RabbitMQ</strong>, Kafka, and MQTT, or start a workflow for each message of a Server-Sent Events stream with the <strong>SSE Trigger</strong>.</p>
+            <p>Call REST and GraphQL APIs, <strong>gRPC</strong> methods, and <strong>SOAP</strong> services. Search OpenLDAP or Active Directory with <strong>LDAP Search</strong>, move files over SFTP or <strong>FTP / FTPS</strong>, and use <strong>Send Email</strong> for HTML messages with attachments, inline images, and replies.</p>
+            <p><a href="https://docs.wormation.com/wormation/latest/nodes/integrations.html">Compare protocols and setup</a>.</p>
+          </section>
+          <section class="feature-example" aria-labelledby="protocols-example-title">
+            <h2 id="protocols-example-title">Bridge an older service</h2>
+            <p>Receive an order from a RabbitMQ queue, look up the customer in SQL Server, and register the shipment with the carrier’s SOAP service. A SOAP fault fails the step even when the service responds with HTTP 200, so your error path can handle it.</p>
+          </section>
+        </div>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./plugin-marketplace.html">Plugin Marketplace</a>

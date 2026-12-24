@@ -49,7 +49,7 @@
           <section class="feature-example" aria-labelledby="example-title">
             <h2 id="example-title">Ship an API change as a plugin update</h2>
             <p>A service announces an API change and its plugin maintainer publishes a new release. Wormation marks the installed version as <strong>Outdated</strong>. An administrator previews the hashes, signature, and permissions, then installs the new version while servers and workers keep running.</p>
-            <p>Editors review the upgrade for selected draft nodes, optionally with field mappings suggested by the Flow assistant, then test and publish. Rolling back means publishing the previous version again.</p>
+            <p>Use the <strong>Upgrade assistant</strong> to list affected workflows and prepare draft migrations, optionally with field mappings suggested by the Flow assistant. Test and publish each draft when it’s ready. Rolling back means publishing the previous version again.</p>
           </section>
         </div>
         <div class="feature-detail-grid feature-detail-more">
@@ -61,6 +61,7 @@
           <section aria-labelledby="control-title">
             <h2 id="control-title">Approve what each plugin may do</h2>
             <p>Tenant administrators approve requested hosts, credential types, file uploads and downloads, and approval notifications for each installed node. Private network addresses stay blocked unless an installation administrator allows them for the tenant.</p>
+            <p>Plugins can offer choices such as repositories, branches, and labels from the connected account, so editors don’t have to copy IDs. An administrator approves these lookups separately.</p>
             <p>Each installed version shows its nodes, the flows and credentials that use it, and whether it can be removed safely.</p>
           </section>
         </div>
@@ -70,6 +71,15 @@
           <p>Open <strong>Plugins → Native integrations</strong> to find affected workflows. Install the matching plugin, review its permissions and credentials, then replace the action in a draft, test it, and publish. The replacement preview keeps the saved credential where possible and asks you to choose an account where needed.</p>
           <p><a href="https://docs.wormation.com/wormation/latest/marketplace/plugins.html#native-integration-retirement">Read the upgrade steps</a>.</p>
         </section>
+        <figure class="feature-screenshot">
+          <a class="screenshot framed-screenshot" href="../assets/plugin-marketplace.webp" aria-label="Open full-size Plugins screenshot">
+            <img src="../assets/plugin-marketplace.webp" width="1800" height="1125" alt="Plugins page listing the enabled Discord and GitHub plugins with their versions, nodes, approved hosts, and credentials" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="screenshot-caption">
+            <span>See what each installed plugin adds and which hosts and credentials it uses.</span>
+            <a href="../assets/plugin-marketplace.webp">View full size</a>
+          </figcaption>
+        </figure>
         <nav class="feature-related" aria-label="Related features">
           <strong>Related features</strong>
           <a href="./wasm-plugins.html">Build your own WebAssembly nodes</a>
