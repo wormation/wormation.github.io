@@ -20,7 +20,7 @@ PROJECT=wormation-quickstart
 VOLUME=${PROJECT}_pgdata
 ASSET=compose.production.yml
 DEFAULT_PORT=8000
-WAIT_SECONDS=180
+WAIT_SECONDS=300 # the first start applies all database migrations
 
 STEP=
 STAGE=
