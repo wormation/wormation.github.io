@@ -500,50 +500,39 @@
       <section class="section section-flush dark" id="quickstart" aria-labelledby="qs-title">
         <div class="wrap quickstart">
           <div>
-            <h2 id="qs-title">Running in three steps.</h2>
-            <p class="lede">You need a Linux x86-64 host with Docker Engine and the Compose v2 plugin. On a fresh installation, you can create your account on the login page. The first person to complete setup becomes the system administrator. Keep Wormation private until you’ve signed in.</p>
+            <h2 id="qs-title">Running with one command.</h2>
+            <p class="lede">You need Docker on macOS, Linux or Windows 11 with WSL 2. The command starts a private installation that only your computer can reach. The first person to complete setup becomes the system administrator.</p>
             <div class="actions">
-              <a class="button button-primary" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html">Read the install guide</a>
-              <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html#_one_time_browser_setup">One-time browser setup</a>
+              <a class="button button-primary" href="https://docs.wormation.com/wormation/latest/quick-start.html">Read the quick start</a>
+              <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/install-docker.html">Install on a server</a>
               <a class="button button-outline" href="https://docs.wormation.com/wormation/latest/setup/deployment.html">Deploy with Helm</a>
             </div>
           </div>
           <ol class="steps">
             <li>
-              <p class="step-title">Download the release files</p>
+              <p class="step-title">Start Docker and run the installer</p>
               <div class="code-panel">
                 <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-1" hidden>Copy</button></div>
-<pre id="qs-1"><code><span class="tok-prompt">$ </span>TAG=$(curl -fsSL https://api.github.com/repos/wormation/wormation/releases/latest | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
-<span class="tok-prompt">$ </span>curl -fsSLO "https://raw.githubusercontent.com/wormation/wormation/${TAG}/docker/compose.production.yml"
-<span class="tok-prompt">$ </span>curl -fsSLO "https://raw.githubusercontent.com/wormation/wormation/${TAG}/docker/.env.production.example"
-<span class="tok-prompt">$ </span>umask 077 &amp;&amp; mv .env.production.example .env</code></pre>
+<pre id="qs-1"><code><span class="tok-prompt">$ </span>curl -fsSL https://wormation.com/install.sh | sh</code></pre>
               </div>
-            </li>
-            <li>
-              <p class="step-title">Configure .env</p>
-              <p>Set a database password and enable browser setup. Leave both administrator credentials blank.</p>
-              <div class="code-panel">
-<pre><code><span class="tok-key">POSTGRES_PASSWORD</span>=<span class="tok-com"># openssl rand -hex 32</span>
-<span class="tok-key">WORMATION_ALLOW_FIRST_ADMIN_SETUP</span>=<span class="tok-str">true</span></code></pre>
-              </div>
+              <p>On Windows, run it in your WSL 2 distribution, for example Ubuntu.</p>
               <details>
-                <summary>Production default: set credentials in .env</summary>
-                <p>Set the database password, leave browser setup disabled and provide these credentials. Clear them after your first sign-in.</p>
+                <summary>Read the script before you run it</summary>
                 <div class="code-panel">
-<pre><code><span class="tok-key">WORMATION_ALLOW_FIRST_ADMIN_SETUP</span>=<span class="tok-str">false</span>
-<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_EMAIL</span>=<span class="tok-str">admin@example.com</span>
-<span class="tok-key">WORMATION_BOOTSTRAP_ADMIN_PASSWORD</span>=<span class="tok-com"># choose a strong password</span></code></pre>
+                  <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-2" hidden>Copy</button></div>
+<pre id="qs-2"><code><span class="tok-prompt">$ </span>curl -fsSL https://wormation.com/install.sh -o install.sh
+<span class="tok-prompt">$ </span>less install.sh
+<span class="tok-prompt">$ </span>sh install.sh</code></pre>
                 </div>
               </details>
             </li>
             <li>
-              <p class="step-title">Start the stack and sign in</p>
-              <div class="code-panel">
-                <div class="code-bar"><span>shell</span><button class="copy-button" type="button" data-copy="qs-3" hidden>Copy</button></div>
-<pre id="qs-3"><code><span class="tok-prompt">$ </span>docker compose --env-file .env -f compose.production.yml up -d --wait</code></pre>
-              </div>
-              <p>Open <code>http://127.0.0.1:8000</code>. For browser setup, use your email address as your username, choose and confirm a password, then select <strong>Create administrator</strong> and sign in.</p>
-              <p>Set <code>WORMATION_ALLOW_FIRST_ADMIN_SETUP</code> back to <code>false</code> in <code>.env</code> and rerun the command above before allowing public access.</p>
+              <p class="step-title">Create your account</p>
+              <p>Open the printed address, usually <code>http://127.0.0.1:8000</code>. Enter your email address, choose a password, select <strong>Create administrator</strong> and sign in.</p>
+            </li>
+            <li>
+              <p class="step-title">Stop and start it when you like</p>
+              <p>Settings are in <code>~/.wormation/quickstart</code>. Use <code>docker compose stop</code> and <code>docker compose up -d --wait</code> in that folder. Your flows and accounts are kept.</p>
             </li>
           </ol>
         </div>
